@@ -94,6 +94,7 @@ target_link_libraries(levireplay PRIVATE
 )
 
 configure_file(manifest.json.in ${CMAKE_CURRENT_BINARY_DIR}/manifest.json @ONLY)
+file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/levipack)
 add_custom_target(levi_package ALL
     DEPENDS levireplay
     COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}/levipack/lib/arm64-v8a
