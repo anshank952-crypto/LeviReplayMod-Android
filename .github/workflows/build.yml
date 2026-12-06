@@ -1,4 +1,5 @@
 name: Build LeviReplayMod (.levipack)
+
 on:
   push:
     branches: [ main, master ]
@@ -8,14 +9,21 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Setup NDK
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Ninja & CMake
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Setup Android NDK
         uses: nttld/setup-ndk@v1
         id: ndk
         with:
           ndk-version: r28b
+
       - name: Configure & Build
         run: |
+          rm -rf build-arm64
           cmake -S . -B build-arm64 -G Ninja \
             -DCMAKE_TOOLCHAIN_FILE="${{ steps.ndk.outputs.ndk-path }}/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI=arm64-v8a \
@@ -23,6 +31,7 @@ jobs:
             -DANDROID_STL=c++_shared \
             -DCMAKE_BUILD_TYPE=Release
           cmake --build build-arm64 --target levi_package -j$(nproc)
+
       - name: Upload .levipack
         uses: actions/upload-artifact@v4
         with:
