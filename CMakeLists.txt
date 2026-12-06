@@ -58,7 +58,6 @@ set(ANDROID_PORT_SOURCES
 
 add_library(levireplay SHARED
     ${ANDROID_PORT_SOURCES}
-    ${REPLAY_CORE_SOURCES}
     ${IMGUI_SOURCES}
 )
 
