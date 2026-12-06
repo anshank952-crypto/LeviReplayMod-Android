@@ -25,7 +25,7 @@ public:
     void setExportTap(ExportFrameTapConfig cfg) { mExportTap = std::move(cfg); }
     void handleTouch(int action, float x, float y);
 
-private:
+public:
     void renderOverlayUI(int fbWidth, int fbHeight);
     bool                 mInitialized = false;
     bool                 mBrowserVisible = false;
