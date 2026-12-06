@@ -18,6 +18,43 @@ namespace playback::android {
 using EglSwapBuffersFn = EGLBoolean (*)(EGLDisplay, EGLSurface);
 static EglSwapBuffersFn gOrigEglSwapBuffers = nullptr;
 
+// GameActivity MotionEvent hook (works across GameActivity 1.x / 2.x / 3.x on ARM64)
+using GameActivityMotionFromJavaFn = bool (*)(void*, void*, void*, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t,
+                                              uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
+using GetAxisValueFn = float (*)(const void* pointerAxes, int32_t axis);
+
+static GameActivityMotionFromJavaFn gOrigMotionFromJava = nullptr;
+static GetAxisValueFn               gGetAxisValue       = nullptr;
+
+static bool hookedMotionFromJava(void* env, void* motionEvent, void* outEvent,
+                                 uintptr_t a3, uintptr_t a4, uintptr_t a5, uintptr_t a6, uintptr_t a7,
+                                 uintptr_t a8, uintptr_t a9, uintptr_t a10, uintptr_t a11, uintptr_t a12,
+                                 uintptr_t a13, uintptr_t a14, uintptr_t a15) {
+    bool ok = gOrigMotionFromJava(env, motionEvent, outEvent, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15);
+    if (!ok || !outEvent) return ok;
+
+    // GameActivityMotionEvent: action at +8 (int32), pointers[0] at +60 or +64
+    int32_t rawAction = *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(outEvent) + 8);
+    int32_t action    = rawAction & 0xFF; // 0=DOWN, 1=UP, 2=MOVE
+
+    float x = 0.0f, y = 0.0f;
+    if (gGetAxisValue) {
+        // pointers[0] starts at offset 60 (4-byte aligned) in GameActivityMotionEvent
+        const void* ptr0 = reinterpret_cast<const uint8_t*>(outEvent) + 60;
+        x = gGetAxisValue(ptr0, 0); // AMOTION_EVENT_AXIS_X
+        y = gGetAxisValue(ptr0, 1); // AMOTION_EVENT_AXIS_Y
+    }
+
+    auto& ui = EglImGuiHook::instance();
+    ui.handleTouch(action, x, y);
+
+    // Block touch from reaching Minecraft behind Replay Browser / Editor
+    if (ui.isReplayBrowserVisible() || ui.isEditorVisible()) {
+        return false;
+    }
+    return true;
+}
+
 static EGLBoolean hookedEglSwapBuffers(EGLDisplay dpy, EGLSurface surface) {
     EGLint w = 0, h = 0;
     eglQuerySurface(dpy, surface, EGL_WIDTH, &w);
@@ -40,6 +77,16 @@ bool EglImGuiHook::install() {
     if (!sym) return false;
     pl::memory::hook(sym, reinterpret_cast<void*>(&hookedEglSwapBuffers),
                      reinterpret_cast<void**>(&gOrigEglSwapBuffers));
+
+    void* mcpe = dlopen("libminecraftpe.so", RTLD_NOLOAD);
+    if (!mcpe) mcpe = RTLD_DEFAULT;
+    void* motionSym = dlsym(mcpe, "GameActivityMotionEvent_fromJava");
+    gGetAxisValue   = reinterpret_cast<GetAxisValueFn>(dlsym(mcpe, "GameActivityPointerAxes_getAxisValue"));
+    if (motionSym) {
+        pl::memory::hook(motionSym, reinterpret_cast<void*>(&hookedMotionFromJava),
+                         reinterpret_cast<void**>(&gOrigMotionFromJava));
+        LOGI("Hooked GameActivityMotionEvent_fromJava (getAxisValue=%p)", gGetAxisValue);
+    }
     LOGI("Hooked eglSwapBuffers for Android ImGui + Export FrameTap");
     return true;
 }
@@ -48,19 +95,25 @@ void EglImGuiHook::handleTouch(int action, float x, float y) {
     if (!mInitialized) return;
     ImGuiIO& io = ImGui::GetIO();
     io.AddMousePosEvent(x, y);
-    if (action == 0) io.AddMouseButtonEvent(0, true);
-    else if (action == 1) io.AddMouseButtonEvent(0, false);
+    if (action == 0 || action == 5) { // DOWN / POINTER_DOWN
+        io.AddMouseButtonEvent(0, true);
+    } else if (action == 1 || action == 6 || action == 3) { // UP / POINTER_UP / CANCEL
+        io.AddMouseButtonEvent(0, false);
+    }
 }
 
 void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
     if (fbWidth <= 0 || fbHeight <= 0) return;
     auto& engine = ReplayAndroidEngine::instance();
 
-    // Capture raw game frame BEFORE ImGui overlay during export
     if (mExportTap.active && mExportTap.onFrameCaptured) {
         std::vector<uint8_t> rgba(static_cast<size_t>(fbWidth) * fbHeight * 4);
         glReadPixels(0, 0, fbWidth, fbHeight, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
         mExportTap.onFrameCaptured(rgba.data(), static_cast<uint32_t>(fbWidth), static_cast<uint32_t>(fbHeight));
+    }
+
+    if (!mBrowserVisible && !mEditorVisible) {
+        // Still render floating Replays/Rec pill
     }
 
     if (!mInitialized) {
@@ -69,7 +122,8 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
         ImGuiIO& io = ImGui::GetIO();
         io.ConfigFlags |= ImGuiConfigFlags_IsTouchScreen;
         ImGui::StyleColorsDark();
-        ImGui::GetStyle().ScaleAllSizes(2.0f);
+        ImGui::GetStyle().ScaleAllSizes(2.5f);
+        io.FontGlobalScale = 2.2f;
         ImGui_ImplOpenGL3_Init("#version 300 es");
         engine.refreshReplays();
         mInitialized = true;
@@ -80,20 +134,19 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
     ImGui_ImplOpenGL3_NewFrame();
     ImGui::NewFrame();
 
-    // Always-available compact floating Replay pill when Main Menu / HUD is active
     if (!mBrowserVisible && !mEditorVisible) {
         ImGui::SetNextWindowPos(ImVec2(24.0f, 24.0f), ImGuiCond_FirstUseEver);
         ImGui::Begin("##ReplayPill", nullptr,
                      ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings);
-        if (ImGui::Button("Replays")) {
+        if (ImGui::Button("  Replays  ", ImVec2(0, 64))) {
             engine.refreshReplays();
             mBrowserVisible = true;
         }
         ImGui::SameLine();
         if (engine.isRecording()) {
-            if (ImGui::Button("Stop Rec")) engine.stopRecording();
+            if (ImGui::Button("  Stop Rec  ", ImVec2(0, 64))) engine.stopRecording();
         } else {
-            if (ImGui::Button("Rec")) engine.startRecording();
+            if (ImGui::Button("  Rec  ", ImVec2(0, 64))) engine.startRecording();
         }
         ImGui::End();
     }
@@ -147,10 +200,9 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
             if (st.playheadSec > st.durationSec) { st.playheadSec = st.durationSec; st.playing = false; }
         }
 
-        ImGui::SetNextWindowSize(ImVec2(fbWidth * 0.96f, fbHeight * 0.46f), ImGuiCond_FirstUseEver);
-        ImGui::SetNextWindowPos(ImVec2(fbWidth * 0.02f, fbHeight * 0.52f), ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowSize(ImVec2(fbWidth * 0.96f, fbHeight * 0.48f), ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowPos(ImVec2(fbWidth * 0.02f, fbHeight * 0.50f), ImGuiCond_FirstUseEver);
         if (ImGui::Begin("LeviReplay Advanced Editor", &mEditorVisible)) {
-            // Transport & Undo/Redo
             if (ImGui::Button(st.playing ? "Pause" : "Play")) st.playing = !st.playing;
             ImGui::SameLine();
             if (ImGui::Button("<< -5s")) st.playheadSec = std::max(0.0f, st.playheadSec - 5.0f);
