@@ -1,0 +1,19 @@
+﻿#pragma once
+
+#include <string>
+
+namespace playback::state::editing::model {
+
+struct EditorStateExt;
+
+class IEditCommand {
+public:
+    virtual ~IEditCommand() = default;
+
+    virtual void                      execute(EditorStateExt& state) = 0;
+    virtual void                      undo(EditorStateExt& state)    = 0;
+    [[nodiscard]] virtual bool        didChange() const { return true; }
+    [[nodiscard]] virtual std::string label() const = 0;
+};
+
+} // namespace playback::state::editing::model

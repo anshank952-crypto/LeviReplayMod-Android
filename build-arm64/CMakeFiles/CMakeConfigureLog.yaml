@@ -1,0 +1,2384 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/usr/local/bin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+      - "/bin/"
+      - "/usr/bin/"
+      - "/usr/local/bin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/bin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/usr/bin/uname"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/usr/local/bin/uname"
+    found: "/data/data/com.termux/files/usr/bin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineSystem.cmake:207 (message)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      The target system is: Android - 28 - 
+      The host system is: Android - 36 - 
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeUnixFindMake.cmake:5 (find_program)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "gmake"
+      - "make"
+      - "smake"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/gmake"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/gmake"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/gmake"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/gmake"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/gmake"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/gmake"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/gmake"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/gmake"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/gmake"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/gmake"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/gmake"
+      - "/data/data/com.termux/files/usr/bin/gmake"
+      - "/product/bin/gmake"
+      - "/apex/com.android.runtime/bin/gmake"
+      - "/apex/com.android.art/bin/gmake"
+      - "/apex/com.android.virt/bin/gmake"
+      - "/system_ext/bin/gmake"
+      - "/system/bin/gmake"
+      - "/system/xbin/gmake"
+      - "/odm/bin/gmake"
+      - "/vendor/bin/gmake"
+      - "/vendor/xbin/gmake"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/make"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/make"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/make"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/make"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/make"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/make"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/make"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/make"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/make"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/make"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/make"
+    found: "/data/data/com.termux/files/usr/bin/make"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang 
+      Build flags: --target=aarch64-linux-android28
+      Id flags:  
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang 
+      Build flags: --target=aarch64-linux-android28
+      Id flags: -c 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang 
+      Build flags: --target=aarch64-linux-android28
+      Id flags: -Aa 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang 
+      Build flags: --target=aarch64-linux-android28
+      Id flags: -D__CLASSIC_C__ 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang 
+      Build flags: --target=aarch64-linux-android28
+      Id flags: --target=arm-arm-none-eabi;-mcpu=cortex-m3 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang 
+      Build flags: --target=aarch64-linux-android28
+      Id flags: -c;-I__does_not_exist__ 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang 
+      Build flags: 
+      Id flags: -Aa 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang 
+      Build flags: 
+      Id flags: -D__CLASSIC_C__ 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang 
+      Build flags: 
+      Id flags: --target=arm-arm-none-eabi;-mcpu=cortex-m3 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCCompilerId.c.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCCompilerId.c.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang 
+      Build flags: 
+      Id flags: -c;-I__does_not_exist__ 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:1309 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:86 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Checking whether the C compiler is IAR using "" did not match "IAR .+ Compiler":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:1309 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:86 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:122 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Checking whether the C compiler is IAR using "" did not match "IAR .+ Compiler":
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ar"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/ar"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/ar"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/ar"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/ar"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/ar"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/ar"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/ar"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/ar"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/ar"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/ar"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/ar"
+    found: "/data/data/com.termux/files/usr/bin/ar"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_RANLIB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ranlib"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/ranlib"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/ranlib"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/ranlib"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/ranlib"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/ranlib"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/ranlib"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/ranlib"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/ranlib"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/ranlib"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/ranlib"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/ranlib"
+    found: "/data/data/com.termux/files/usr/bin/ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "strip"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/strip"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/strip"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/strip"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/strip"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/strip"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/strip"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/strip"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/strip"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/strip"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/strip"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/strip"
+    found: "/data/data/com.termux/files/usr/bin/strip"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ld"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/ld"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/ld"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/ld"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/ld"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/ld"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/ld"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/ld"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/ld"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/ld"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/ld"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/ld"
+    found: "/data/data/com.termux/files/usr/bin/ld"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_NM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "nm"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/nm"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/nm"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/nm"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/nm"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/nm"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/nm"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/nm"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/nm"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/nm"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/nm"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/nm"
+    found: "/data/data/com.termux/files/usr/bin/nm"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJDUMP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "objdump"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/objdump"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/objdump"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/objdump"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/objdump"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/objdump"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/objdump"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/objdump"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/objdump"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/objdump"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/objdump"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/objdump"
+    found: "/data/data/com.termux/files/usr/bin/objdump"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJCOPY"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "objcopy"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/objcopy"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/objcopy"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/objcopy"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/objcopy"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/objcopy"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/objcopy"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/objcopy"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/objcopy"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/objcopy"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/objcopy"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/objcopy"
+    found: "/data/data/com.termux/files/usr/bin/objcopy"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "readelf"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/readelf"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/readelf"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/readelf"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/readelf"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/readelf"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/readelf"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/readelf"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/readelf"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/readelf"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/readelf"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/readelf"
+    found: "/data/data/com.termux/files/usr/bin/readelf"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "dlltool"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/dlltool"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/dlltool"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/dlltool"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/dlltool"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/dlltool"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/dlltool"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/dlltool"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/dlltool"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/dlltool"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/dlltool"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/dlltool"
+    found: "/data/data/com.termux/files/usr/bin/dlltool"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "addr2line"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/addr2line"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/addr2line"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/addr2line"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/addr2line"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/addr2line"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/addr2line"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/addr2line"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/addr2line"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/addr2line"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/addr2line"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/addr2line"
+    found: "/data/data/com.termux/files/usr/bin/addr2line"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCCompiler.cmake:200 (include)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "tapi"
+    candidate_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/"
+      - "/data/data/com.termux/files/usr/bin/"
+      - "/product/bin/"
+      - "/apex/com.android.runtime/bin/"
+      - "/apex/com.android.art/bin/"
+      - "/apex/com.android.virt/bin/"
+      - "/system_ext/bin/"
+      - "/system/bin/"
+      - "/system/xbin/"
+      - "/odm/bin/"
+      - "/vendor/bin/"
+      - "/vendor/xbin/"
+    searched_directories:
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/data/data/com.termux/files/usr/bin/tapi"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/product/bin/tapi"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.runtime/bin/tapi"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.art/bin/tapi"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/apex/com.android.virt/bin/tapi"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system_ext/bin/tapi"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/bin/tapi"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/system/xbin/tapi"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/odm/bin/tapi"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/bin/tapi"
+      - "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot/vendor/xbin/tapi"
+      - "/data/data/com.termux/files/usr/bin/tapi"
+      - "/product/bin/tapi"
+      - "/apex/com.android.runtime/bin/tapi"
+      - "/apex/com.android.art/bin/tapi"
+      - "/apex/com.android.virt/bin/tapi"
+      - "/system_ext/bin/tapi"
+      - "/system/bin/tapi"
+      - "/system/xbin/tapi"
+      - "/odm/bin/tapi"
+      - "/vendor/bin/tapi"
+      - "/vendor/xbin/tapi"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang++ 
+      Build flags: --target=aarch64-linux-android28
+      Id flags:  
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang++ 
+      Build flags: --target=aarch64-linux-android28
+      Id flags: -c 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang++ 
+      Build flags: --target=aarch64-linux-android28
+      Id flags: --c++ 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang++ 
+      Build flags: --target=aarch64-linux-android28
+      Id flags: --ec++ 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang++ 
+      Build flags: --target=aarch64-linux-android28
+      Id flags: --target=arm-arm-none-eabi;-mcpu=cortex-m3 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang++ 
+      Build flags: --target=aarch64-linux-android28
+      Id flags: -c;-I__does_not_exist__ 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang++ 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang++ 
+      Build flags: 
+      Id flags: -c 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang++ 
+      Build flags: 
+      Id flags: --c++ 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang++ 
+      Build flags: 
+      Id flags: --ec++ 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang++ 
+      Build flags: 
+      Id flags: --target=arm-arm-none-eabi;-mcpu=cortex-m3 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/"
+    found: "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/data/data/com.termux/files/usr/bin"
+        - "/product/bin"
+        - "/apex/com.android.runtime/bin"
+        - "/apex/com.android.art/bin"
+        - "/apex/com.android.virt/bin"
+        - "/system_ext/bin"
+        - "/system/bin"
+        - "/system/xbin"
+        - "/odm/bin"
+        - "/vendor/bin"
+        - "/vendor/xbin"
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" failed.
+      Compiler: /data/data/com.termux/files/usr/bin/clang++ 
+      Build flags: 
+      Id flags: -c;-I__does_not_exist__ 
+      
+      The output was:
+      permission denied
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:1309 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:86 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Checking whether the CXX compiler is IAR using "" did not match "IAR .+ Compiler":
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:1309 (message)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerId.cmake:86 (CMAKE_DETERMINE_COMPILER_ID_VENDOR)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:2 (project)"
+    message: |
+      Checking whether the CXX compiler is IAR using "" did not match "IAR .+ Compiler":
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "/data/data/com.termux/files/home/LeviReplayMod-Android/LeviReplayMod-Android/build-arm64/CMakeFiles/CMakeScratch/TryCompile-9ypZS6"
+      binary: "/data/data/com.termux/files/home/LeviReplayMod-Android/LeviReplayMod-Android/build-arm64/CMakeFiles/CMakeScratch/TryCompile-9ypZS6"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "--target=aarch64-linux-android28"
+      CMAKE_C_FLAGS_DEBUG: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/LeviReplayMod-Android/LeviReplayMod-Android/build-arm64/CMakeFiles/CMakeScratch/TryCompile-9ypZS6'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_a974e/fast
+        permission denied
+        Generator: build tool execution failed, command was: /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_a974e/fast
+      exitCode: 1
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/data/data/com.termux/files/usr/share/cmake-4.3/Modules/CMakeTestCCompiler.cmake:56 (try_compile)"
+      - "CMakeLists.txt:2 (project)"
+    checks:
+      - "Check for working C compiler: /data/data/com.termux/files/usr/bin/clang"
+    directories:
+      source: "/data/data/com.termux/files/home/LeviReplayMod-Android/LeviReplayMod-Android/build-arm64/CMakeFiles/CMakeScratch/TryCompile-gCrZIF"
+      binary: "/data/data/com.termux/files/home/LeviReplayMod-Android/LeviReplayMod-Android/build-arm64/CMakeFiles/CMakeScratch/TryCompile-gCrZIF"
+    cmakeVariables:
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_C_FLAGS: "--target=aarch64-linux-android28"
+      CMAKE_C_FLAGS_DEBUG: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_SYSROOT: "/data/data/com.termux/files/home/android-ndk-r29/toolchains/llvm/prebuilt/linux-aarch64/sysroot"
+    buildResult:
+      variable: "CMAKE_C_COMPILER_WORKS"
+      cached: true
+      stdout: |
+        Change Dir: '/data/data/com.termux/files/home/LeviReplayMod-Android/LeviReplayMod-Android/build-arm64/CMakeFiles/CMakeScratch/TryCompile-gCrZIF'
+        
+        Run Build Command(s): /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_eb220/fast
+        permission denied
+        Generator: build tool execution failed, command was: /data/data/com.termux/files/usr/bin/cmake -E env VERBOSE=1 /data/data/com.termux/files/usr/bin/make -f Makefile cmTC_eb220/fast
+      exitCode: 1
+...
