@@ -33,8 +33,10 @@ set(IMGUI_SOURCES
     ${imgui_SOURCE_DIR}/imgui_draw.cpp
     ${imgui_SOURCE_DIR}/imgui_tables.cpp
     ${imgui_SOURCE_DIR}/imgui_widgets.cpp
-    ${imgui_SOURCE_DIR}/backends/imgui_impl_android.cpp
-    ${imgui_SOURCE_DIR}/backends/imgui_impl_opengl3.cpp
+    ${imgui_SOURCE_DIR}/backends
+    ${preloader_android_SOURCE_DIR}/include/imgui_impl_android.cpp
+    ${imgui_SOURCE_DIR}/backends
+    ${preloader_android_SOURCE_DIR}/include/imgui_impl_opengl3.cpp
 )
 
 file(GLOB_RECURSE REPLAY_CORE_SOURCES
@@ -68,6 +70,7 @@ target_include_directories(levireplay PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${imgui_SOURCE_DIR}
     ${imgui_SOURCE_DIR}/backends
+    ${preloader_android_SOURCE_DIR}/include
 )
 
 target_compile_definitions(levireplay PRIVATE
@@ -75,8 +78,13 @@ target_compile_definitions(levireplay PRIVATE
     PLAYBACK_ANDROID=1
 )
 
+if(TARGET preloader)
+    target_link_libraries(levireplay PRIVATE preloader)
+elseif(TARGET preloader_android)
+    target_link_libraries(levireplay PRIVATE preloader_android)
+endif()
+target_link_options(levireplay PRIVATE -Wl,--allow-shlib-undefined)
 target_link_libraries(levireplay PRIVATE
-    preloader_android
     nlohmann_json::nlohmann_json
     EGL
     GLESv3
