@@ -8,6 +8,7 @@
 #include <dlfcn.h>
 #include <imgui.h>
 #include <imgui_impl_opengl3.h>
+#include <pl/Input.hpp>
 #include <pl/memory/Hook.hpp>
 #include <vector>
 
@@ -18,42 +19,8 @@ namespace playback::android {
 using EglSwapBuffersFn = EGLBoolean (*)(EGLDisplay, EGLSurface);
 static EglSwapBuffersFn gOrigEglSwapBuffers = nullptr;
 
-// GameActivity MotionEvent hook (works across GameActivity 1.x / 2.x / 3.x on ARM64)
-using GameActivityMotionFromJavaFn = bool (*)(void*, void*, void*, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t,
-                                              uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
-using GetAxisValueFn = float (*)(const void* pointerAxes, int32_t axis);
-
-static GameActivityMotionFromJavaFn gOrigMotionFromJava = nullptr;
-static GetAxisValueFn               gGetAxisValue       = nullptr;
-
-static bool hookedMotionFromJava(void* env, void* motionEvent, void* outEvent,
-                                 uintptr_t a3, uintptr_t a4, uintptr_t a5, uintptr_t a6, uintptr_t a7,
-                                 uintptr_t a8, uintptr_t a9, uintptr_t a10, uintptr_t a11, uintptr_t a12,
-                                 uintptr_t a13, uintptr_t a14, uintptr_t a15) {
-    bool ok = gOrigMotionFromJava(env, motionEvent, outEvent, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15);
-    if (!ok || !outEvent) return ok;
-
-    // GameActivityMotionEvent: action at +8 (int32), pointers[0] at +60 or +64
-    int32_t rawAction = *reinterpret_cast<const int32_t*>(reinterpret_cast<const uint8_t*>(outEvent) + 8);
-    int32_t action    = rawAction & 0xFF; // 0=DOWN, 1=UP, 2=MOVE
-
-    float x = 0.0f, y = 0.0f;
-    if (gGetAxisValue) {
-        // pointers[0] starts at offset 60 (4-byte aligned) in GameActivityMotionEvent
-        const void* ptr0 = reinterpret_cast<const uint8_t*>(outEvent) + 60;
-        x = gGetAxisValue(ptr0, 0); // AMOTION_EVENT_AXIS_X
-        y = gGetAxisValue(ptr0, 1); // AMOTION_EVENT_AXIS_Y
-    }
-
-    auto& ui = EglImGuiHook::instance();
-    ui.handleTouch(action, x, y);
-
-    // Block touch from reaching Minecraft behind Replay Browser / Editor
-    if (ui.isReplayBrowserVisible() || ui.isEditorVisible()) {
-        return false;
-    }
-    return true;
-}
+static ImVec2 gPillMin{24.0f, 24.0f};
+static ImVec2 gPillMax{420.0f, 110.0f};
 
 static EGLBoolean hookedEglSwapBuffers(EGLDisplay dpy, EGLSurface surface) {
     EGLint w = 0, h = 0;
@@ -78,16 +45,21 @@ bool EglImGuiHook::install() {
     pl::memory::hook(sym, reinterpret_cast<void*>(&hookedEglSwapBuffers),
                      reinterpret_cast<void**>(&gOrigEglSwapBuffers));
 
-    void* mcpe = dlopen("libminecraftpe.so", RTLD_NOLOAD);
-    if (!mcpe) mcpe = RTLD_DEFAULT;
-    void* motionSym = dlsym(mcpe, "GameActivityMotionEvent_fromJava");
-    gGetAxisValue   = reinterpret_cast<GetAxisValueFn>(dlsym(mcpe, "GameActivityPointerAxes_getAxisValue"));
-    if (motionSym) {
-        pl::memory::hook(motionSym, reinterpret_cast<void*>(&hookedMotionFromJava),
-                         reinterpret_cast<void**>(&gOrigMotionFromJava));
-        LOGI("Hooked GameActivityMotionEvent_fromJava (getAxisValue=%p)", gGetAxisValue);
-    }
-    LOGI("Hooked eglSwapBuffers for Android ImGui + Export FrameTap");
+    // Official LeviLauncher touch callback
+    pl::input::registerTouchCallback([](const pl::input::TouchEvent& ev) -> bool {
+        auto& ui = EglImGuiHook::instance();
+        ui.handleTouch(ev.action, ev.x, ev.y);
+        if (ui.isReplayBrowserVisible() || ui.isEditorVisible()) {
+            return true; // Consume all touches while Replay UI is open
+        }
+        // Consume touch if tapping inside the floating Replays/Rec pill
+        if (ev.x >= gPillMin.x && ev.x <= gPillMax.x && ev.y >= gPillMin.y && ev.y <= gPillMax.y) {
+            return true;
+        }
+        return false;
+    });
+
+    LOGI("Hooked eglSwapBuffers + pl::input::registerTouchCallback");
     return true;
 }
 
@@ -95,9 +67,10 @@ void EglImGuiHook::handleTouch(int action, float x, float y) {
     if (!mInitialized) return;
     ImGuiIO& io = ImGui::GetIO();
     io.AddMousePosEvent(x, y);
-    if (action == 0 || action == 5) { // DOWN / POINTER_DOWN
+    int act = action & 0xFF;
+    if (act == 0 || act == 5) { // ACTION_DOWN / ACTION_POINTER_DOWN
         io.AddMouseButtonEvent(0, true);
-    } else if (action == 1 || action == 6 || action == 3) { // UP / POINTER_UP / CANCEL
+    } else if (act == 1 || act == 6 || act == 3) { // ACTION_UP / ACTION_POINTER_UP / CANCEL
         io.AddMouseButtonEvent(0, false);
     }
 }
@@ -110,10 +83,6 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
         std::vector<uint8_t> rgba(static_cast<size_t>(fbWidth) * fbHeight * 4);
         glReadPixels(0, 0, fbWidth, fbHeight, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
         mExportTap.onFrameCaptured(rgba.data(), static_cast<uint32_t>(fbWidth), static_cast<uint32_t>(fbHeight));
-    }
-
-    if (!mBrowserVisible && !mEditorVisible) {
-        // Still render floating Replays/Rec pill
     }
 
     if (!mInitialized) {
@@ -135,19 +104,22 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
     ImGui::NewFrame();
 
     if (!mBrowserVisible && !mEditorVisible) {
-        ImGui::SetNextWindowPos(ImVec2(24.0f, 24.0f), ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowPos(ImVec2(24.0f, 24.0f), ImGuiCond_Always);
         ImGui::Begin("##ReplayPill", nullptr,
                      ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings);
-        if (ImGui::Button("  Replays  ", ImVec2(0, 64))) {
+        if (ImGui::Button("  Replays  ", ImVec2(0, 68))) {
             engine.refreshReplays();
             mBrowserVisible = true;
         }
         ImGui::SameLine();
         if (engine.isRecording()) {
-            if (ImGui::Button("  Stop Rec  ", ImVec2(0, 64))) engine.stopRecording();
+            if (ImGui::Button("  Stop Rec  ", ImVec2(0, 68))) engine.stopRecording();
         } else {
-            if (ImGui::Button("  Rec  ", ImVec2(0, 64))) engine.startRecording();
+            if (ImGui::Button("  Rec  ", ImVec2(0, 68))) engine.startRecording();
         }
+        gPillMin = ImGui::GetWindowPos();
+        ImVec2 sz = ImGui::GetWindowSize();
+        gPillMax = ImVec2(gPillMin.x + sz.x, gPillMin.y + sz.y);
         ImGui::End();
     }
 

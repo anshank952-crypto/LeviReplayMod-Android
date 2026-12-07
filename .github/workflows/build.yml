@@ -31,9 +31,11 @@ jobs:
             -DANDROID_STL=c++_shared \
             -DCMAKE_BUILD_TYPE=Release
           cmake --build build-arm64 --target levi_package -j$(nproc)
+          (cd resources && zip -r ../build-arm64/LeviReplay-UI.mcpack .)
 
       - name: Upload .levipack
         uses: actions/upload-artifact@v4
         with:
           name: LeviReplayMod-arm64-v8a
           path: build-arm64/LeviReplayMod.levipack
+          build-arm64/LeviReplay-UI.mcpack
