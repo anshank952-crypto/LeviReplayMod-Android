@@ -25,6 +25,8 @@ static std::atomic<int> gFbWidth{1280};
 static std::atomic<int> gFbHeight{720};
 static ImVec2 gPauseBarMin{0, 0};
 static ImVec2 gPauseBarMax{0, 0};
+static std::atomic<float> gLastTx{0}, gLastTy{0};
+static std::atomic<int> gLastTAct{-1}, gTouchCount{0};
 
 static EGLBoolean hookedEglSwapBuffers(EGLDisplay dpy, EGLSurface surface) {
     EGLint w = 0, h = 0;
@@ -54,6 +56,7 @@ bool EglImGuiHook::install() {
     pl::input::registerTouchCallback([](const pl::input::TouchEvent& ev) -> bool {
         auto& ui = EglImGuiHook::instance();
         int act = ev.action & 0xFF;
+        gLastTx.store(ev.x); gLastTy.store(ev.y); gLastTAct.store(act); gTouchCount.fetch_add(1);
 
         if (ui.isReplayBrowserVisible() || ui.isEditorVisible()) {
             ui.handleTouch(ev.action, ev.x, ev.y);
@@ -110,7 +113,7 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
     }
 
     bool showPauseBar = !mBrowserVisible && !mEditorVisible && McpeHooks::isOnPauseMenu();
-    if (!mBrowserVisible && !mEditorVisible && !showPauseBar) return;
+    // Always draw 1-line debug strip at bottom to diagnose touch & VTable state
 
     if (!mInitialized) {
         IMGUI_CHECKVERSION();
@@ -298,6 +301,12 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
         ImGui::End();
     }
 
+    ImGui::SetNextWindowPos(ImVec2(10.0f, fbHeight - 60.0f), ImGuiCond_Always);
+    ImGui::Begin("##Dbg", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoInputs);
+    ImGui::Text("FB=%dx%d | MM=%d PM=%d | Touch=%d (%.0f,%.0f act=%d)",
+                fbWidth, fbHeight, (int)McpeHooks::isOnMainMenu(), (int)McpeHooks::isOnPauseMenu(),
+                gTouchCount.load(), gLastTx.load(), gLastTy.load(), gLastTAct.load());
+    ImGui::End();
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
