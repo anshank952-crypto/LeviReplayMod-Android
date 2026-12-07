@@ -12,8 +12,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Ninja & CMake
-        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Install Ninja & Zip
+        run: sudo apt-get update && sudo apt-get install -y ninja-build zip
 
       - name: Setup Android NDK
         uses: nttld/setup-ndk@v1
@@ -33,9 +33,10 @@ jobs:
           cmake --build build-arm64 --target levi_package -j$(nproc)
           (cd resources && zip -r ../build-arm64/LeviReplay-UI.mcpack .)
 
-      - name: Upload .levipack
+      - name: Upload .levipack & UI .mcpack
         uses: actions/upload-artifact@v4
         with:
           name: LeviReplayMod-arm64-v8a
-          path: build-arm64/LeviReplayMod.levipack
-          build-arm64/LeviReplay-UI.mcpack
+          path: |
+            build-arm64/LeviReplayMod.levipack
+            build-arm64/LeviReplay-UI.mcpack
