@@ -1,11 +1,12 @@
 {
-  "type": "preload-native",
-  "name": "LeviReplay",
-  "author": "LeviReplay Port",
-  "description": "Java-style Replay Mod for MCPE: Main Menu Replay Browser, Timeline & Keyframe Editor, Shaders Toggle, Entity POV, and MP4 Export.",
+  "manifest_version": 1,
+  "id": "levireplay",
+  "name": "LeviReplay (Playback Mobile)",
   "version": "1.0.0",
+  "author": "LeviReplay Port",
+  "description": "Java-style Replay Mod for MCPE on LeviLauncher",
   "entry": "liblevireplay.so",
-  "overwrite_folders": [
-    "resources/minecraft_resource_packs"
-  ]
+  "type": "native",
+  "minecraft_versions": ["1.21.*", "1.26.*"],
+  "abi": ["arm64-v8a"]
 }
