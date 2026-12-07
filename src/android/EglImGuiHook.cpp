@@ -10,7 +10,6 @@
 #include <dlfcn.h>
 #include <imgui.h>
 #include <imgui_impl_opengl3.h>
-#include <pl/Input.hpp>
 #include <pl/memory/Hook.hpp>
 #include <vector>
 
@@ -21,12 +20,72 @@ namespace playback::android {
 using EglSwapBuffersFn = EGLBoolean (*)(EGLDisplay, EGLSurface);
 static EglSwapBuffersFn gOrigEglSwapBuffers = nullptr;
 
-static std::atomic<int> gFbWidth{1280};
-static std::atomic<int> gFbHeight{720};
+using GameActivityMotionFromJavaFn = bool (*)(void*, void*, void*, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t,
+                                              uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
+using GetAxisValueFn = float (*)(const void* pointerAxes, int32_t axis);
+
+static GameActivityMotionFromJavaFn gOrigMotionFromJava = nullptr;
+static GetAxisValueFn               gGetAxisValue       = nullptr;
+
+static std::atomic<int>   gFbWidth{1280};
+static std::atomic<int>   gFbHeight{720};
+static std::atomic<float> gLastTx{0}, gLastTy{0};
+static std::atomic<int>   gLastTAct{-1}, gTouchCount{0};
 static ImVec2 gPauseBarMin{0, 0};
 static ImVec2 gPauseBarMax{0, 0};
-static std::atomic<float> gLastTx{0}, gLastTy{0};
-static std::atomic<int> gLastTAct{-1}, gTouchCount{0};
+
+static bool hookedMotionFromJava(void* env, void* motionEvent, void* outEvent,
+                                 uintptr_t a3, uintptr_t a4, uintptr_t a5, uintptr_t a6, uintptr_t a7,
+                                 uintptr_t a8, uintptr_t a9, uintptr_t a10, uintptr_t a11, uintptr_t a12,
+                                 uintptr_t a13, uintptr_t a14, uintptr_t a15) {
+    bool ok = gOrigMotionFromJava(env, motionEvent, outEvent, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15);
+    if (!ok || !outEvent) return ok;
+
+    const uint8_t* evBytes = reinterpret_cast<const uint8_t*>(outEvent);
+    int32_t rawAction = *reinterpret_cast<const int32_t*>(evBytes + 8);
+    int32_t act = rawAction & 0xFF;
+
+    float x = 0.0f, y = 0.0f;
+    if (gGetAxisValue) {
+        x = gGetAxisValue(evBytes + 64, 0);
+        y = gGetAxisValue(evBytes + 64, 1);
+        if (x == 0.0f && y == 0.0f) {
+            x = gGetAxisValue(evBytes + 60, 0);
+            y = gGetAxisValue(evBytes + 60, 1);
+        }
+    }
+
+    gLastTx.store(x, std::memory_order_relaxed);
+    gLastTy.store(y, std::memory_order_relaxed);
+    gLastTAct.store(act, std::memory_order_relaxed);
+    gTouchCount.fetch_add(1, std::memory_order_relaxed);
+
+    auto& ui = EglImGuiHook::instance();
+    if (ui.isReplayBrowserVisible() || ui.isEditorVisible()) {
+        ui.handleTouch(act, x, y);
+        return false;
+    }
+
+    if (McpeHooks::isOnMainMenu()) {
+        float w = static_cast<float>(gFbWidth.load(std::memory_order_relaxed));
+        float h = static_cast<float>(gFbHeight.load(std::memory_order_relaxed));
+        if (w > 0 && h > 0 && x >= w * 0.33f && x <= w * 0.67f && y >= h * 0.45f && y <= h * 0.58f) {
+            if (act == 1 || act == 6) {
+                ReplayAndroidEngine::instance().refreshReplays();
+                ui.setReplayBrowserVisible(true);
+            }
+            return false;
+        }
+    }
+
+    if (McpeHooks::isOnPauseMenu()) {
+        if (x >= gPauseBarMin.x && x <= gPauseBarMax.x && y >= gPauseBarMin.y && y <= gPauseBarMax.y) {
+            ui.handleTouch(act, x, y);
+            return false;
+        }
+    }
+    return true;
+}
 
 static EGLBoolean hookedEglSwapBuffers(EGLDisplay dpy, EGLSurface surface) {
     EGLint w = 0, h = 0;
@@ -53,43 +112,15 @@ bool EglImGuiHook::install() {
     pl::memory::hook(sym, reinterpret_cast<void*>(&hookedEglSwapBuffers),
                      reinterpret_cast<void**>(&gOrigEglSwapBuffers));
 
-    pl::input::registerTouchCallback([](const pl::input::TouchEvent& ev) -> bool {
-        auto& ui = EglImGuiHook::instance();
-        int act = ev.action & 0xFF;
-        gLastTx.store(ev.x); gLastTy.store(ev.y); gLastTAct.store(act); gTouchCount.fetch_add(1);
-
-        if (ui.isReplayBrowserVisible() || ui.isEditorVisible()) {
-            ui.handleTouch(ev.action, ev.x, ev.y);
-            return true;
-        }
-
-        // Detect tap on native Main Menu "Replays" button (centered below Play)
-        if (McpeHooks::isOnMainMenu()) {
-            float w = static_cast<float>(gFbWidth.load(std::memory_order_relaxed));
-            float h = static_cast<float>(gFbHeight.load(std::memory_order_relaxed));
-            if (w > 0 && h > 0 &&
-                ev.x >= w * 0.33f && ev.x <= w * 0.67f &&
-                ev.y >= h * 0.45f && ev.y <= h * 0.58f) {
-                if (act == 1 || act == 6) { // ACTION_UP
-                    ReplayAndroidEngine::instance().refreshReplays();
-                    ui.setReplayBrowserVisible(true);
-                }
-                return true;
-            }
-        }
-
-        // Handle touch on Pause Menu Recording Controls bar
-        if (McpeHooks::isOnPauseMenu()) {
-            if (ev.x >= gPauseBarMin.x && ev.x <= gPauseBarMax.x &&
-                ev.y >= gPauseBarMin.y && ev.y <= gPauseBarMax.y) {
-                ui.handleTouch(ev.action, ev.x, ev.y);
-                return true;
-            }
-        }
-        return false;
-    });
-
-    LOGI("Hooked eglSwapBuffers + pl::input::registerTouchCallback");
+    void* mcpe = dlopen("libminecraftpe.so", RTLD_NOLOAD);
+    if (!mcpe) mcpe = RTLD_DEFAULT;
+    void* motionSym = dlsym(mcpe, "GameActivityMotionEvent_fromJava");
+    gGetAxisValue   = reinterpret_cast<GetAxisValueFn>(dlsym(mcpe, "GameActivityPointerAxes_getAxisValue"));
+    if (motionSym) {
+        pl::memory::hook(motionSym, reinterpret_cast<void*>(&hookedMotionFromJava),
+                         reinterpret_cast<void**>(&gOrigMotionFromJava));
+        LOGI("Hooked GameActivityMotionEvent_fromJava");
+    }
     return true;
 }
 
@@ -113,7 +144,6 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
     }
 
     bool showPauseBar = !mBrowserVisible && !mEditorVisible && McpeHooks::isOnPauseMenu();
-    // Always draw 1-line debug strip at bottom to diagnose touch & VTable state
 
     if (!mInitialized) {
         IMGUI_CHECKVERSION();
@@ -301,12 +331,13 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
         ImGui::End();
     }
 
-    ImGui::SetNextWindowPos(ImVec2(10.0f, fbHeight - 60.0f), ImGuiCond_Always);
+    ImGui::SetNextWindowPos(ImVec2(10.0f, 10.0f), ImGuiCond_Always);
     ImGui::Begin("##Dbg", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoInputs);
     ImGui::Text("FB=%dx%d | MM=%d PM=%d | Touch=%d (%.0f,%.0f act=%d)",
                 fbWidth, fbHeight, (int)McpeHooks::isOnMainMenu(), (int)McpeHooks::isOnPauseMenu(),
                 gTouchCount.load(), gLastTx.load(), gLastTy.load(), gLastTAct.load());
     ImGui::End();
+
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
