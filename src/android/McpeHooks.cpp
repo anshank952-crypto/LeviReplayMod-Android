@@ -4,22 +4,48 @@
 #include "RuntimeRttiResolver.h"
 
 #include <android/log.h>
+#include <functional>
 #include <pl/memory/Hook.hpp>
-#include <pl/memory/Signature.hpp>
+#include <string>
+#include <unordered_set>
 
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, "LeviReplay", __VA_ARGS__)
 
 namespace playback::android {
 
 namespace {
-using VoidSelfFn = void (*)(void*);
-VoidSelfFn gOrigStartMenuTick = nullptr;
-VoidSelfFn gOrigHudTick       = nullptr;
+// Verified MCPE 1.26.66.1 offsets relative to libminecraftpe.so base
+constexpr uintptr_t kOffGetNameId                   = 0x0E830540;
+constexpr uintptr_t kOffRegisterButtonPressedHandler = 0x0E82FEAC;
 
-void hookedStartMenuTick(void* self) {
-    if (gOrigStartMenuTick) gOrigStartMenuTick(self);
+using GetNameIdFn = uint32_t (*)(void* ctrl, std::string const& name);
+using ButtonHandlerFn = std::function<int(void* propertyBag)>;
+using RegBtnFn = void (*)(void* ctrl, uint32_t id, ButtonHandlerFn handler);
+
+GetNameIdFn gGetNameId = nullptr;
+RegBtnFn    gOrigRegBtn = nullptr;
+uint32_t    gMenuPlayId = 0;
+uint32_t    gReplayBtnId = 0;
+std::unordered_set<void*> gRegisteredCtrls;
+
+void hookedRegisterButton(void* ctrl, uint32_t id, ButtonHandlerFn handler) {
+    gOrigRegBtn(ctrl, id, std::move(handler));
+    if (gGetNameId && gMenuPlayId == 0) {
+        gMenuPlayId   = gGetNameId(ctrl, "button.menu_play");
+        gReplayBtnId  = gGetNameId(ctrl, "button.playback_open_replays");
+    }
+    if (id == gMenuPlayId && gReplayBtnId != 0 && gRegisteredCtrls.insert(ctrl).second) {
+        LOGI("Injecting native Main Menu Replays button handler on ctrl=%p", ctrl);
+        gOrigRegBtn(ctrl, gReplayBtnId, [](void*) -> int {
+            ReplayAndroidEngine::instance().refreshReplays();
+            EglImGuiHook::instance().setReplayBrowserVisible(true);
+            return 0x3; // ViewRequest::ConsumeEvent | DelayedFocusRefresh
+        });
+    }
 }
 
+using VoidSelfFn = void (*)(void*);
+VoidSelfFn gOrigHudTick = nullptr;
 void hookedHudTick(void* self) {
     if (gOrigHudTick) gOrigHudTick(self);
 }
@@ -27,14 +53,15 @@ void hookedHudTick(void* self) {
 
 bool McpeHooks::installAll() {
     auto& rtti = RuntimeRttiResolver::instance();
+    uintptr_t base = rtti.baseAddress();
 
-    // 1. RTTI VTable hooks (version-agnostic across MCPE updates)
-    auto startMenu = rtti.findVTable("25StartMenuScreenController");
-    if (startMenu.slots.size() > 7) {
-        pl::memory::hook(reinterpret_cast<void*>(startMenu.slots[7]),
-                         reinterpret_cast<void*>(&hookedStartMenuTick),
-                         reinterpret_cast<void**>(&gOrigStartMenuTick));
-        LOGI("Hooked StartMenuScreenController::tick");
+    if (base) {
+        gGetNameId = reinterpret_cast<GetNameIdFn>(base + kOffGetNameId);
+        pl::memory::hook(reinterpret_cast<void*>(base + kOffRegisterButtonPressedHandler),
+                         reinterpret_cast<void*>(&hookedRegisterButton),
+                         reinterpret_cast<void**>(&gOrigRegBtn));
+        LOGI("Hooked MinecraftScreenController::registerButtonPressedHandler @ base+0x%lx",
+             (unsigned long)kOffRegisterButtonPressedHandler);
     }
 
     auto hud = rtti.findVTable("19HudScreenController");
@@ -42,15 +69,7 @@ bool McpeHooks::installAll() {
         pl::memory::hook(reinterpret_cast<void*>(hud.slots[7]),
                          reinterpret_cast<void*>(&hookedHudTick),
                          reinterpret_cast<void**>(&gOrigHudTick));
-        LOGI("Hooked HudScreenController::tick");
     }
-
-    // 2. Verified 1.26.66.1 ARM64 AOB signatures (optional cross-version resolution)
-    // ScreenView::_handlePointerLocation: 08 04 40 F9 00 29 40 F9 ?? ?? ?? ?? 28 04 40 F9
-    // Packet::readNoHeader: F4 4F 13 A9 FD 03 04 91 54 D0 3B D5 F3 03 00 AA
-    // LevelRendererPlayer::bobView: 80 00 00 B4 08 00 40 F9 08 05 40 F9 00 01 3F D6
-    // GraphicsMode toggle xref: 48 ?? ?? ?? E1 03 1F 2A ?? ?? ?? ?? F6 03 00 2A
-
     return true;
 }
 

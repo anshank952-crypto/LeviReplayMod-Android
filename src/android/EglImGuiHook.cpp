@@ -19,9 +19,6 @@ namespace playback::android {
 using EglSwapBuffersFn = EGLBoolean (*)(EGLDisplay, EGLSurface);
 static EglSwapBuffersFn gOrigEglSwapBuffers = nullptr;
 
-static ImVec2 gPillMin{24.0f, 24.0f};
-static ImVec2 gPillMax{420.0f, 110.0f};
-
 static EGLBoolean hookedEglSwapBuffers(EGLDisplay dpy, EGLSurface surface) {
     EGLint w = 0, h = 0;
     eglQuerySurface(dpy, surface, EGL_WIDTH, &w);
@@ -45,21 +42,16 @@ bool EglImGuiHook::install() {
     pl::memory::hook(sym, reinterpret_cast<void*>(&hookedEglSwapBuffers),
                      reinterpret_cast<void**>(&gOrigEglSwapBuffers));
 
-    // Official LeviLauncher touch callback
     pl::input::registerTouchCallback([](const pl::input::TouchEvent& ev) -> bool {
         auto& ui = EglImGuiHook::instance();
+        if (!ui.isReplayBrowserVisible() && !ui.isEditorVisible()) {
+            return false; // Corner pill removed; let Minecraft handle all touches
+        }
         ui.handleTouch(ev.action, ev.x, ev.y);
-        if (ui.isReplayBrowserVisible() || ui.isEditorVisible()) {
-            return true; // Consume all touches while Replay UI is open
-        }
-        // Consume touch if tapping inside the floating Replays/Rec pill
-        if (ev.x >= gPillMin.x && ev.x <= gPillMax.x && ev.y >= gPillMin.y && ev.y <= gPillMax.y) {
-            return true;
-        }
-        return false;
+        return true;
     });
 
-    LOGI("Hooked eglSwapBuffers + pl::input::registerTouchCallback");
+    LOGI("Hooked eglSwapBuffers + pl::input::registerTouchCallback (no corner pill)");
     return true;
 }
 
@@ -68,11 +60,8 @@ void EglImGuiHook::handleTouch(int action, float x, float y) {
     ImGuiIO& io = ImGui::GetIO();
     io.AddMousePosEvent(x, y);
     int act = action & 0xFF;
-    if (act == 0 || act == 5) { // ACTION_DOWN / ACTION_POINTER_DOWN
-        io.AddMouseButtonEvent(0, true);
-    } else if (act == 1 || act == 6 || act == 3) { // ACTION_UP / ACTION_POINTER_UP / CANCEL
-        io.AddMouseButtonEvent(0, false);
-    }
+    if (act == 0 || act == 5) io.AddMouseButtonEvent(0, true);
+    else if (act == 1 || act == 6 || act == 3) io.AddMouseButtonEvent(0, false);
 }
 
 void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
@@ -84,6 +73,8 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
         glReadPixels(0, 0, fbWidth, fbHeight, GL_RGBA, GL_UNSIGNED_BYTE, rgba.data());
         mExportTap.onFrameCaptured(rgba.data(), static_cast<uint32_t>(fbWidth), static_cast<uint32_t>(fbHeight));
     }
+
+    if (!mBrowserVisible && !mEditorVisible) return;
 
     if (!mInitialized) {
         IMGUI_CHECKVERSION();
@@ -103,30 +94,10 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
     ImGui_ImplOpenGL3_NewFrame();
     ImGui::NewFrame();
 
-    if (!mBrowserVisible && !mEditorVisible) {
-        ImGui::SetNextWindowPos(ImVec2(24.0f, 24.0f), ImGuiCond_Always);
-        ImGui::Begin("##ReplayPill", nullptr,
-                     ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings);
-        if (ImGui::Button("  Replays  ", ImVec2(0, 68))) {
-            engine.refreshReplays();
-            mBrowserVisible = true;
-        }
-        ImGui::SameLine();
-        if (engine.isRecording()) {
-            if (ImGui::Button("  Stop Rec  ", ImVec2(0, 68))) engine.stopRecording();
-        } else {
-            if (ImGui::Button("  Rec  ", ImVec2(0, 68))) engine.startRecording();
-        }
-        gPillMin = ImGui::GetWindowPos();
-        ImVec2 sz = ImGui::GetWindowSize();
-        gPillMax = ImVec2(gPillMin.x + sz.x, gPillMin.y + sz.y);
-        ImGui::End();
-    }
-
     if (mBrowserVisible) {
-        ImGui::SetNextWindowSize(ImVec2(fbWidth * 0.86f, fbHeight * 0.82f), ImGuiCond_Always);
+        ImGui::SetNextWindowSize(ImVec2(fbWidth * 0.88f, fbHeight * 0.84f), ImGuiCond_Always);
         ImGui::SetNextWindowPos(ImVec2(fbWidth * 0.5f, fbHeight * 0.5f), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
-        if (ImGui::Begin("Replay Browser - LeviReplay", &mBrowserVisible)) {
+        if (ImGui::Begin("Saved Replays - LeviReplay", &mBrowserVisible)) {
             static int selectedIdx = -1;
             static char renameBuf[128] = {};
             if (ImGui::Button("Refresh")) engine.refreshReplays();
@@ -135,10 +106,13 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
             ImGui::Separator();
 
             auto const& list = engine.replays();
+            if (list.empty()) {
+                ImGui::TextWrapped("No recordings yet! Join a world and type /start recording in chat.");
+            }
             ImGui::BeginChild("ReplayList", ImVec2(0, fbHeight * 0.45f), true);
             for (int i = 0; i < static_cast<int>(list.size()); ++i) {
                 bool sel = (selectedIdx == i);
-                std::string label = list[i].name + " (" + std::to_string(list[i].sizeBytes / 1024) + " KB)";
+                std::string label = list[i].name + "  |  " + std::to_string(static_cast<int>(list[i].durationSec)) + "s  |  " + std::to_string(list[i].sizeBytes / 1024) + " KB";
                 if (ImGui::Selectable(label.c_str(), sel)) selectedIdx = i;
             }
             ImGui::EndChild();
@@ -172,8 +146,8 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
             if (st.playheadSec > st.durationSec) { st.playheadSec = st.durationSec; st.playing = false; }
         }
 
-        ImGui::SetNextWindowSize(ImVec2(fbWidth * 0.96f, fbHeight * 0.48f), ImGuiCond_FirstUseEver);
-        ImGui::SetNextWindowPos(ImVec2(fbWidth * 0.02f, fbHeight * 0.50f), ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowSize(ImVec2(fbWidth * 0.96f, fbHeight * 0.50f), ImGuiCond_FirstUseEver);
+        ImGui::SetNextWindowPos(ImVec2(fbWidth * 0.02f, fbHeight * 0.48f), ImGuiCond_FirstUseEver);
         if (ImGui::Begin("LeviReplay Advanced Editor", &mEditorVisible)) {
             if (ImGui::Button(st.playing ? "Pause" : "Play")) st.playing = !st.playing;
             ImGui::SameLine();

@@ -1,6 +1,8 @@
 #pragma once
 #include "MediaCodecVideoWriter.h"
 #include <cstdint>
+#include <fstream>
+#include <mutex>
 #include <string>
 #include <vector>
 
@@ -37,7 +39,7 @@ struct ReplayVisualSettings {
     bool  viewBobbing = true;
     bool  portalEffect = true;
     bool  sleepEffect = true;
-    int   povMode = 0; // 0=Freecam/Path, 1=Recorder, 2=Selected Entity
+    int   povMode = 0;
     float timeOfDay = 0.25f;
     bool  overrideTime = false;
     float rainLevel = 0.0f;
@@ -81,10 +83,15 @@ public:
     ReplayProjectState& state() { return mState; }
     ReplayProjectState const& state() const { return mState; }
 
-    // Recording & Playback flags
+    // Recording lifecycle (controlled by /start recording, /pause recording, /resume recording, /stop recording)
     bool isRecording() const { return mRecording; }
-    void startRecording();
+    bool isRecordingPaused() const { return mRecordingPaused; }
+    void startRecording(std::string const& customName = "");
+    void pauseRecording();
+    void resumeRecording();
     void stopRecording();
+    void recordPacket(uint32_t packetId, const uint8_t* data, size_t size);
+    bool handleChatCommand(std::string const& msg);
 
     // Export
     bool startExport(VideoExportSettings const& cfg);
@@ -100,7 +107,17 @@ private:
     ReplayProjectState              mState;
     std::vector<ReplayProjectState> mUndoStack;
     std::vector<ReplayProjectState> mRedoStack;
+
+    std::mutex                      mRecMutex;
     bool                            mRecording = false;
+    bool                            mRecordingPaused = false;
+    std::string                     mCurrentRecPath;
+    std::ofstream                   mRecStream;
+    uint64_t                        mRecStartMs = 0;
+    uint64_t                        mRecPausedAccumMs = 0;
+    uint64_t                        mRecPauseStartMs = 0;
+    uint64_t                        mRecPacketCount = 0;
+
     bool                            mExporting = false;
     float                           mExportProgress = 0.0f;
     uint64_t                        mExportFrameIdx = 0;

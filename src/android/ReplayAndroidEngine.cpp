@@ -1,17 +1,26 @@
 #include "ReplayAndroidEngine.h"
 #include "EglImGuiHook.h"
 #include <algorithm>
+#include <android/log.h>
+#include <chrono>
 #include <cmath>
+#include <ctime>
 #include <filesystem>
 #include <fstream>
 #include <nlohmann/json.hpp>
 
+#define LOGI(...) __android_log_print(ANDROID_LOG_INFO, "LeviReplay", __VA_ARGS__)
 namespace fs = std::filesystem;
 
 namespace playback::android {
 
 static constexpr const char* kReplayDir = "/sdcard/games/com.mojang/replays";
 static constexpr const char* kExportDir = "/sdcard/Movies/LeviReplay";
+
+static uint64_t nowMs() {
+    using namespace std::chrono;
+    return static_cast<uint64_t>(duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count());
+}
 
 ReplayAndroidEngine& ReplayAndroidEngine::instance() {
     static ReplayAndroidEngine inst;
@@ -26,17 +35,19 @@ void ReplayAndroidEngine::refreshReplays() {
         if (!ent.is_regular_file()) continue;
         auto ext = ent.path().extension().string();
         if (ext == ".mcpr" || ext == ".replay") {
-            mReplays.push_back({
-                ent.path().stem().string(),
-                ent.path().string(),
-                ent.file_size(ec),
-                120.0f
-            });
+            float dur = 120.0f;
+            std::ifstream meta(ent.path().string() + ".meta.json");
+            if (meta) {
+                try {
+                    nlohmann::json mj;
+                    meta >> mj;
+                    dur = mj.value("durationSec", 120.0f);
+                } catch (...) {}
+            }
+            mReplays.push_back({ent.path().stem().string(), ent.path().string(), ent.file_size(ec), dur});
         }
     }
-    std::sort(mReplays.begin(), mReplays.end(), [](auto const& a, auto const& b) {
-        return a.name < b.name;
-    });
+    std::sort(mReplays.begin(), mReplays.end(), [](auto const& a, auto const& b) { return a.name < b.name; });
 }
 
 bool ReplayAndroidEngine::openReplay(std::string const& path) {
@@ -51,6 +62,7 @@ bool ReplayAndroidEngine::openReplay(std::string const& path) {
 bool ReplayAndroidEngine::deleteReplay(std::string const& path) {
     std::error_code ec;
     fs::remove(path + ".proj.json", ec);
+    fs::remove(path + ".meta.json", ec);
     bool ok = fs::remove(path, ec);
     refreshReplays();
     return ok;
@@ -63,6 +75,9 @@ bool ReplayAndroidEngine::renameReplay(std::string const& path, std::string cons
     fs::rename(oldP, newP, ec);
     if (!ec && fs::exists(path + ".proj.json", ec)) {
         fs::rename(path + ".proj.json", newP.string() + ".proj.json", ec);
+    }
+    if (!ec && fs::exists(path + ".meta.json", ec)) {
+        fs::rename(path + ".meta.json", newP.string() + ".meta.json", ec);
     }
     refreshReplays();
     return !ec;
@@ -98,11 +113,19 @@ void ReplayAndroidEngine::saveProject() {
 }
 
 void ReplayAndroidEngine::loadProject(std::string const& replayPath) {
+    std::ifstream meta(replayPath + ".meta.json");
+    if (meta) {
+        try {
+            nlohmann::json mj;
+            meta >> mj;
+            mState.durationSec = std::max(1.0f, mj.value("durationSec", 120.0f));
+        } catch (...) {}
+    }
     std::ifstream in(replayPath + ".proj.json");
     if (!in) return;
     nlohmann::json j;
     try { in >> j; } catch (...) { return; }
-    mState.durationSec = j.value("durationSec", 120.0f);
+    mState.durationSec = j.value("durationSec", mState.durationSec);
     if (j.contains("visuals")) {
         auto const& v = j["visuals"];
         mState.visuals.shadersActive   = v.value("shadersActive", false);
@@ -195,8 +218,111 @@ CameraKeyframe ReplayAndroidEngine::evaluateCamera(float t) const {
     };
 }
 
-void ReplayAndroidEngine::startRecording() { mRecording = true; }
-void ReplayAndroidEngine::stopRecording()  { mRecording = false; refreshReplays(); }
+void ReplayAndroidEngine::startRecording(std::string const& customName) {
+    std::lock_guard<std::mutex> lk(mRecMutex);
+    if (mRecording) return;
+    std::error_code ec;
+    fs::create_directories(kReplayDir, ec);
+
+    std::string fname = customName;
+    if (fname.empty()) {
+        std::time_t t = std::time(nullptr);
+        char buf[64];
+        std::strftime(buf, sizeof(buf), "replay_%Y%m%d_%H%M%S", std::localtime(&t));
+        fname = buf;
+    }
+    mCurrentRecPath = std::string(kReplayDir) + "/" + fname + ".mcpr";
+    mRecStream.open(mCurrentRecPath, std::ios::binary | std::ios::trunc);
+    if (!mRecStream.is_open()) return;
+
+    // Header magic: "MCPR" + version 1
+    const char magic[8] = {'M', 'C', 'P', 'R', 1, 0, 0, 0};
+    mRecStream.write(magic, 8);
+    mRecStartMs = nowMs();
+    mRecPausedAccumMs = 0;
+    mRecPauseStartMs = 0;
+    mRecPacketCount = 0;
+    mRecording = true;
+    mRecordingPaused = false;
+    LOGI("Recording started: %s", mCurrentRecPath.c_str());
+}
+
+void ReplayAndroidEngine::pauseRecording() {
+    std::lock_guard<std::mutex> lk(mRecMutex);
+    if (!mRecording || mRecordingPaused) return;
+    mRecordingPaused = true;
+    mRecPauseStartMs = nowMs();
+    LOGI("Recording paused");
+}
+
+void ReplayAndroidEngine::resumeRecording() {
+    std::lock_guard<std::mutex> lk(mRecMutex);
+    if (!mRecording || !mRecordingPaused) return;
+    mRecPausedAccumMs += (nowMs() - mRecPauseStartMs);
+    mRecordingPaused = false;
+    LOGI("Recording resumed");
+}
+
+void ReplayAndroidEngine::stopRecording() {
+    std::lock_guard<std::mutex> lk(mRecMutex);
+    if (!mRecording) return;
+    if (mRecordingPaused) {
+        mRecPausedAccumMs += (nowMs() - mRecPauseStartMs);
+    }
+    uint64_t totalMs = (nowMs() - mRecStartMs) - mRecPausedAccumMs;
+    mRecStream.flush();
+    mRecStream.close();
+    mRecording = false;
+    mRecordingPaused = false;
+
+    nlohmann::json meta = {
+        {"durationSec", static_cast<float>(totalMs) / 1000.0f},
+        {"packetCount", mRecPacketCount},
+        {"mcpeVersion", "1.26.66.1"}
+    };
+    std::ofstream mf(mCurrentRecPath + ".meta.json");
+    if (mf) mf << meta.dump(2);
+
+    LOGI("Recording stopped: %s (%.2fs, %llu packets)", mCurrentRecPath.c_str(),
+         static_cast<float>(totalMs) / 1000.0f, (unsigned long long)mRecPacketCount);
+    refreshReplays();
+}
+
+void ReplayAndroidEngine::recordPacket(uint32_t packetId, const uint8_t* data, size_t size) {
+    std::lock_guard<std::mutex> lk(mRecMutex);
+    if (!mRecording || mRecordingPaused || !mRecStream.is_open()) return;
+    uint32_t tsMs = static_cast<uint32_t>((nowMs() - mRecStartMs) - mRecPausedAccumMs);
+    uint32_t len  = static_cast<uint32_t>(size);
+    mRecStream.write(reinterpret_cast<const char*>(&tsMs), sizeof(tsMs));
+    mRecStream.write(reinterpret_cast<const char*>(&packetId), sizeof(packetId));
+    mRecStream.write(reinterpret_cast<const char*>(&len), sizeof(len));
+    if (len > 0 && data) {
+        mRecStream.write(reinterpret_cast<const char*>(data), len);
+    }
+    ++mRecPacketCount;
+}
+
+bool ReplayAndroidEngine::handleChatCommand(std::string const& msg) {
+    std::string lower = msg;
+    std::transform(lower.begin(), lower.end(), lower.begin(), ::tolower);
+    if (lower == "/start recording" || lower == "/record start") {
+        startRecording();
+        return true;
+    }
+    if (lower == "/stop recording" || lower == "/record stop") {
+        stopRecording();
+        return true;
+    }
+    if (lower == "/pause recording" || lower == "/record pause") {
+        pauseRecording();
+        return true;
+    }
+    if (lower == "/resume recording" || lower == "/record resume") {
+        resumeRecording();
+        return true;
+    }
+    return false;
+}
 
 bool ReplayAndroidEngine::startExport(VideoExportSettings const& cfg) {
     std::error_code ec;
