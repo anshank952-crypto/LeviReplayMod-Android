@@ -1,5 +1,6 @@
 #include "RuntimeRttiResolver.h"
 #include <android/log.h>
+#include <cstdio>
 #include <cstring>
 #include <elf.h>
 #include <link.h>
@@ -36,6 +37,22 @@ int phdrCallback(struct dl_phdr_info* info, size_t, void* data) {
     }
     return 1;
 }
+
+uintptr_t findBaseFromProcMaps() {
+    FILE* fp = std::fopen("/proc/self/maps", "r");
+    if (!fp) return 0;
+    char line[512];
+    uintptr_t lowest = 0;
+    while (std::fgets(line, sizeof(line), fp)) {
+        if (!std::strstr(line, "libminecraftpe.so")) continue;
+        uintptr_t start = 0;
+        if (std::sscanf(line, "%lx-", &start) == 1) {
+            if (lowest == 0 || start < lowest) lowest = start;
+        }
+    }
+    std::fclose(fp);
+    return lowest;
+}
 } // namespace
 
 RuntimeRttiResolver& RuntimeRttiResolver::instance() {
@@ -46,10 +63,14 @@ RuntimeRttiResolver& RuntimeRttiResolver::instance() {
 bool RuntimeRttiResolver::initialize() {
     LibRanges range{};
     dl_iterate_phdr(phdrCallback, &range);
+    if (!range.base) {
+        range.base = findBaseFromProcMaps();
+    }
     if (!range.base) return false;
     mBase      = range.base;
     mTextStart = range.textStart;
     mTextEnd   = range.textEnd;
+    LOGI("Resolved libminecraftpe.so base=0x%lx", (unsigned long)mBase);
 
     static constexpr const char* kClasses[] = {
         "25StartMenuScreenController", "24MainMenuScreenController",
@@ -110,12 +131,10 @@ bool RuntimeRttiResolver::initialize() {
             }
             if (!vt.slots.empty() && mVTables.find(it->second) == mVTables.end()) {
                 mVTables[it->second] = std::move(vt);
-                LOGI("RTTI VTable [%s] -> +0x%lx (%zu slots)",
-                     it->second.c_str(), (unsigned long)(vt.vtableAddr - mBase), mVTables[it->second].slots.size());
             }
         }
     }
-    return !mVTables.empty();
+    return true;
 }
 
 VTableInfo RuntimeRttiResolver::findVTable(std::string const& mangledRttiName) const {

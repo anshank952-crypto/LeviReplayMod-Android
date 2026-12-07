@@ -46,14 +46,6 @@ static bool processTouch(int act, float x, float y) {
         return true;
     }
 
-    // Allow tapping top-left status strip OR Main Menu Replays button (when MM=1)
-    if (x <= 550.0f && y <= 80.0f) {
-        if (act == 1 || act == 6) {
-            ReplayAndroidEngine::instance().refreshReplays();
-            ui.setReplayBrowserVisible(true);
-        }
-        return true;
-    }
     if (McpeHooks::isOnMainMenu()) {
         float w = static_cast<float>(gFbWidth.load(std::memory_order_relaxed));
         float h = static_cast<float>(gFbHeight.load(std::memory_order_relaxed));
@@ -140,6 +132,7 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
     }
 
     bool showPauseBar = !mBrowserVisible && !mEditorVisible && McpeHooks::isOnPauseMenu();
+    if (!mBrowserVisible && !mEditorVisible && !showPauseBar) return;
 
     if (!mInitialized) {
         IMGUI_CHECKVERSION();
@@ -329,12 +322,6 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
 
     ImGui::SetNextWindowPos(ImVec2(10.0f, 10.0f), ImGuiCond_Always);
     ImGui::Begin("##Dbg", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoInputs);
-    auto smSlots = RuntimeRttiResolver::instance().findVTable("25StartMenuScreenController").slots.size();
-    ImGui::Text("FB=%dx%d | SM=%zu MM=%d PM=%d | Touch=%d (%.0f,%.0f)",
-                fbWidth, fbHeight, smSlots, (int)McpeHooks::isOnMainMenu(), (int)McpeHooks::isOnPauseMenu(),
-                gTouchCount.load(), gLastTx.load(), gLastTy.load());
-    ImGui::End();
-
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
