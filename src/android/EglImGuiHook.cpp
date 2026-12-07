@@ -1,10 +1,12 @@
 #include "EglImGuiHook.h"
+#include "McpeHooks.h"
 #include "MediaCodecVideoWriter.h"
 #include "ReplayAndroidEngine.h"
 
 #include <EGL/egl.h>
 #include <GLES3/gl3.h>
 #include <android/log.h>
+#include <atomic>
 #include <dlfcn.h>
 #include <imgui.h>
 #include <imgui_impl_opengl3.h>
@@ -19,10 +21,17 @@ namespace playback::android {
 using EglSwapBuffersFn = EGLBoolean (*)(EGLDisplay, EGLSurface);
 static EglSwapBuffersFn gOrigEglSwapBuffers = nullptr;
 
+static std::atomic<int> gFbWidth{1280};
+static std::atomic<int> gFbHeight{720};
+static ImVec2 gPauseBarMin{0, 0};
+static ImVec2 gPauseBarMax{0, 0};
+
 static EGLBoolean hookedEglSwapBuffers(EGLDisplay dpy, EGLSurface surface) {
     EGLint w = 0, h = 0;
     eglQuerySurface(dpy, surface, EGL_WIDTH, &w);
     eglQuerySurface(dpy, surface, EGL_HEIGHT, &h);
+    gFbWidth.store(w, std::memory_order_relaxed);
+    gFbHeight.store(h, std::memory_order_relaxed);
     EglImGuiHook::instance().renderOverlayUI(w, h);
     return gOrigEglSwapBuffers(dpy, surface);
 }
@@ -44,14 +53,40 @@ bool EglImGuiHook::install() {
 
     pl::input::registerTouchCallback([](const pl::input::TouchEvent& ev) -> bool {
         auto& ui = EglImGuiHook::instance();
-        if (!ui.isReplayBrowserVisible() && !ui.isEditorVisible()) {
-            return false; // Corner pill removed; let Minecraft handle all touches
+        int act = ev.action & 0xFF;
+
+        if (ui.isReplayBrowserVisible() || ui.isEditorVisible()) {
+            ui.handleTouch(ev.action, ev.x, ev.y);
+            return true;
         }
-        ui.handleTouch(ev.action, ev.x, ev.y);
-        return true;
+
+        // Detect tap on native Main Menu "Replays" button (centered below Play)
+        if (McpeHooks::isOnMainMenu()) {
+            float w = static_cast<float>(gFbWidth.load(std::memory_order_relaxed));
+            float h = static_cast<float>(gFbHeight.load(std::memory_order_relaxed));
+            if (w > 0 && h > 0 &&
+                ev.x >= w * 0.33f && ev.x <= w * 0.67f &&
+                ev.y >= h * 0.45f && ev.y <= h * 0.58f) {
+                if (act == 1 || act == 6) { // ACTION_UP
+                    ReplayAndroidEngine::instance().refreshReplays();
+                    ui.setReplayBrowserVisible(true);
+                }
+                return true;
+            }
+        }
+
+        // Handle touch on Pause Menu Recording Controls bar
+        if (McpeHooks::isOnPauseMenu()) {
+            if (ev.x >= gPauseBarMin.x && ev.x <= gPauseBarMax.x &&
+                ev.y >= gPauseBarMin.y && ev.y <= gPauseBarMax.y) {
+                ui.handleTouch(ev.action, ev.x, ev.y);
+                return true;
+            }
+        }
+        return false;
     });
 
-    LOGI("Hooked eglSwapBuffers + pl::input::registerTouchCallback (no corner pill)");
+    LOGI("Hooked eglSwapBuffers + pl::input::registerTouchCallback");
     return true;
 }
 
@@ -74,7 +109,8 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
         mExportTap.onFrameCaptured(rgba.data(), static_cast<uint32_t>(fbWidth), static_cast<uint32_t>(fbHeight));
     }
 
-    if (!mBrowserVisible && !mEditorVisible) return;
+    bool showPauseBar = !mBrowserVisible && !mEditorVisible && McpeHooks::isOnPauseMenu();
+    if (!mBrowserVisible && !mEditorVisible && !showPauseBar) return;
 
     if (!mInitialized) {
         IMGUI_CHECKVERSION();
@@ -94,6 +130,32 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
     ImGui_ImplOpenGL3_NewFrame();
     ImGui::NewFrame();
 
+    if (showPauseBar) {
+        ImGui::SetNextWindowPos(ImVec2(fbWidth * 0.5f, 20.0f), ImGuiCond_Always, ImVec2(0.5f, 0.0f));
+        ImGui::Begin("##PauseRecBar", nullptr,
+                     ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings);
+        if (!engine.isRecording()) {
+            if (ImGui::Button(" Start Recording ", ImVec2(0, 64))) engine.startRecording();
+        } else {
+            if (!engine.isRecordingPaused()) {
+                if (ImGui::Button(" Pause Recording ", ImVec2(0, 64))) engine.pauseRecording();
+            } else {
+                if (ImGui::Button(" Resume Recording ", ImVec2(0, 64))) engine.resumeRecording();
+            }
+            ImGui::SameLine();
+            if (ImGui::Button(" Stop Recording ", ImVec2(0, 64))) engine.stopRecording();
+        }
+        ImGui::SameLine();
+        if (ImGui::Button(" Replays ", ImVec2(0, 64))) {
+            engine.refreshReplays();
+            mBrowserVisible = true;
+        }
+        gPauseBarMin = ImGui::GetWindowPos();
+        ImVec2 sz = ImGui::GetWindowSize();
+        gPauseBarMax = ImVec2(gPauseBarMin.x + sz.x, gPauseBarMin.y + sz.y);
+        ImGui::End();
+    }
+
     if (mBrowserVisible) {
         ImGui::SetNextWindowSize(ImVec2(fbWidth * 0.88f, fbHeight * 0.84f), ImGuiCond_Always);
         ImGui::SetNextWindowPos(ImVec2(fbWidth * 0.5f, fbHeight * 0.5f), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
@@ -107,7 +169,7 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
 
             auto const& list = engine.replays();
             if (list.empty()) {
-                ImGui::TextWrapped("No recordings yet! Join a world and type /start recording in chat.");
+                ImGui::TextWrapped("No recordings yet! Join a world, pause the game, and tap Start Recording.");
             }
             ImGui::BeginChild("ReplayList", ImVec2(0, fbHeight * 0.45f), true);
             for (int i = 0; i < static_cast<int>(list.size()); ++i) {
