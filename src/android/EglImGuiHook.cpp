@@ -195,9 +195,6 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
             bool autoRec = engine.autoRecordOnJoin();
             if (ImGui::Checkbox("Auto-Record Next World", &autoRec)) engine.setAutoRecordOnJoin(autoRec);
             ImGui::SameLine();
-            bool autoRec = engine.autoRecordOnJoin();
-            if (ImGui::Checkbox("Auto-Record Next World", &autoRec)) engine.setAutoRecordOnJoin(autoRec);
-            ImGui::SameLine();
             if (ImGui::Button("Refresh")) engine.refreshReplays();
             ImGui::SameLine();
             if (ImGui::Button("Close")) mBrowserVisible = false;
