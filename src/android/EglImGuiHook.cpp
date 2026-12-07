@@ -5,11 +5,13 @@
 
 #include <EGL/egl.h>
 #include <GLES3/gl3.h>
+#include <android/input.h>
 #include <android/log.h>
 #include <atomic>
 #include <dlfcn.h>
 #include <imgui.h>
 #include <imgui_impl_opengl3.h>
+#include <pl/Input.hpp>
 #include <pl/memory/Hook.hpp>
 #include <vector>
 
@@ -20,12 +22,9 @@ namespace playback::android {
 using EglSwapBuffersFn = EGLBoolean (*)(EGLDisplay, EGLSurface);
 static EglSwapBuffersFn gOrigEglSwapBuffers = nullptr;
 
-using GameActivityMotionFromJavaFn = bool (*)(void*, void*, void*, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t,
-                                              uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
-using GetAxisValueFn = float (*)(const void* pointerAxes, int32_t axis);
-
-static GameActivityMotionFromJavaFn gOrigMotionFromJava = nullptr;
-static GetAxisValueFn               gGetAxisValue       = nullptr;
+using RegTouchFn = void (*)(pl::input::TouchCallback);
+using AInputQueueGetEventFn = int32_t (*)(AInputQueue*, AInputEvent**);
+static AInputQueueGetEventFn gOrigGetEvent = nullptr;
 
 static std::atomic<int>   gFbWidth{1280};
 static std::atomic<int>   gFbHeight{720};
@@ -34,27 +33,7 @@ static std::atomic<int>   gLastTAct{-1}, gTouchCount{0};
 static ImVec2 gPauseBarMin{0, 0};
 static ImVec2 gPauseBarMax{0, 0};
 
-static bool hookedMotionFromJava(void* env, void* motionEvent, void* outEvent,
-                                 uintptr_t a3, uintptr_t a4, uintptr_t a5, uintptr_t a6, uintptr_t a7,
-                                 uintptr_t a8, uintptr_t a9, uintptr_t a10, uintptr_t a11, uintptr_t a12,
-                                 uintptr_t a13, uintptr_t a14, uintptr_t a15) {
-    bool ok = gOrigMotionFromJava(env, motionEvent, outEvent, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15);
-    if (!ok || !outEvent) return ok;
-
-    const uint8_t* evBytes = reinterpret_cast<const uint8_t*>(outEvent);
-    int32_t rawAction = *reinterpret_cast<const int32_t*>(evBytes + 8);
-    int32_t act = rawAction & 0xFF;
-
-    float x = 0.0f, y = 0.0f;
-    if (gGetAxisValue) {
-        x = gGetAxisValue(evBytes + 64, 0);
-        y = gGetAxisValue(evBytes + 64, 1);
-        if (x == 0.0f && y == 0.0f) {
-            x = gGetAxisValue(evBytes + 60, 0);
-            y = gGetAxisValue(evBytes + 60, 1);
-        }
-    }
-
+static bool processTouch(int act, float x, float y) {
     gLastTx.store(x, std::memory_order_relaxed);
     gLastTy.store(y, std::memory_order_relaxed);
     gLastTAct.store(act, std::memory_order_relaxed);
@@ -63,7 +42,7 @@ static bool hookedMotionFromJava(void* env, void* motionEvent, void* outEvent,
     auto& ui = EglImGuiHook::instance();
     if (ui.isReplayBrowserVisible() || ui.isEditorVisible()) {
         ui.handleTouch(act, x, y);
-        return false;
+        return true;
     }
 
     if (McpeHooks::isOnMainMenu()) {
@@ -74,17 +53,26 @@ static bool hookedMotionFromJava(void* env, void* motionEvent, void* outEvent,
                 ReplayAndroidEngine::instance().refreshReplays();
                 ui.setReplayBrowserVisible(true);
             }
-            return false;
+            return true;
         }
     }
 
     if (McpeHooks::isOnPauseMenu()) {
         if (x >= gPauseBarMin.x && x <= gPauseBarMax.x && y >= gPauseBarMin.y && y <= gPauseBarMax.y) {
             ui.handleTouch(act, x, y);
-            return false;
+            return true;
         }
     }
-    return true;
+    return false;
+}
+
+static int32_t hookedGetEvent(AInputQueue* queue, AInputEvent** outEvent) {
+    int32_t r = gOrigGetEvent(queue, outEvent);
+    if (r >= 0 && outEvent && *outEvent && AInputEvent_getType(*outEvent) == AINPUT_EVENT_TYPE_MOTION) {
+        int32_t act = AMotionEvent_getAction(*outEvent) & AMOTION_EVENT_ACTION_MASK;
+        processTouch(act, AMotionEvent_getX(*outEvent, 0), AMotionEvent_getY(*outEvent, 0));
+    }
+    return r;
 }
 
 static EGLBoolean hookedEglSwapBuffers(EGLDisplay dpy, EGLSurface surface) {
@@ -112,14 +100,13 @@ bool EglImGuiHook::install() {
     pl::memory::hook(sym, reinterpret_cast<void*>(&hookedEglSwapBuffers),
                      reinterpret_cast<void**>(&gOrigEglSwapBuffers));
 
-    void* mcpe = dlopen("libminecraftpe.so", RTLD_NOLOAD);
-    if (!mcpe) mcpe = RTLD_DEFAULT;
-    void* motionSym = dlsym(mcpe, "GameActivityMotionEvent_fromJava");
-    gGetAxisValue   = reinterpret_cast<GetAxisValueFn>(dlsym(mcpe, "GameActivityPointerAxes_getAxisValue"));
-    if (motionSym) {
-        pl::memory::hook(motionSym, reinterpret_cast<void*>(&hookedMotionFromJava),
-                         reinterpret_cast<void**>(&gOrigMotionFromJava));
-        LOGI("Hooked GameActivityMotionEvent_fromJava");
+    if (auto* regTouch = reinterpret_cast<RegTouchFn>(dlsym(RTLD_DEFAULT, "_ZN2pl5input21registerTouchCallbackENSt6__ndk18functionIFbRKNS0_10TouchEventEEEE"))) {
+        regTouch([](const pl::input::TouchEvent& ev) -> bool {
+            return processTouch(ev.action & 0xFF, ev.x, ev.y);
+        });
+    }
+    if (void* getEv = dlsym(RTLD_DEFAULT, "AInputQueue_getEvent")) {
+        pl::memory::hook(getEv, reinterpret_cast<void*>(&hookedGetEvent), reinterpret_cast<void**>(&gOrigGetEvent));
     }
     return true;
 }

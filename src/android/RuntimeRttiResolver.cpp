@@ -3,23 +3,23 @@
 #include <cstring>
 #include <elf.h>
 #include <link.h>
-#include <string_view>
+#include <vector>
 
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, "LeviReplay", __VA_ARGS__)
 
 namespace playback::android {
 
 namespace {
-struct LibRange {
+struct SegRange { uintptr_t start = 0, end = 0; };
+struct LibRanges {
     uintptr_t base = 0;
     uintptr_t textStart = 0, textEnd = 0;
-    uintptr_t roStart = 0, roEnd = 0;
-    uintptr_t dataRelStart = 0, dataRelEnd = 0;
+    std::vector<SegRange> dataSegments;
 };
 
 int phdrCallback(struct dl_phdr_info* info, size_t, void* data) {
     if (!info->dlpi_name || !std::strstr(info->dlpi_name, "libminecraftpe.so")) return 0;
-    auto* out = static_cast<LibRange*>(data);
+    auto* out = static_cast<LibRanges*>(data);
     out->base = info->dlpi_addr;
     for (int i = 0; i < info->dlpi_phnum; ++i) {
         const auto& ph = info->dlpi_phdr[i];
@@ -29,12 +29,9 @@ int phdrCallback(struct dl_phdr_info* info, size_t, void* data) {
         if (ph.p_flags & PF_X) {
             out->textStart = start;
             out->textEnd   = end;
-        } else if ((ph.p_flags & PF_R) && !(ph.p_flags & PF_W)) {
-            out->roStart = start;
-            out->roEnd   = end;
-        } else if (ph.p_flags & PF_W) {
-            out->dataRelStart = start;
-            out->dataRelEnd   = end;
+        }
+        if (ph.p_flags & PF_R) {
+            out->dataSegments.push_back({start, end});
         }
     }
     return 1;
@@ -47,19 +44,13 @@ RuntimeRttiResolver& RuntimeRttiResolver::instance() {
 }
 
 bool RuntimeRttiResolver::initialize() {
-    LibRange range{};
+    LibRanges range{};
     dl_iterate_phdr(phdrCallback, &range);
-    if (!range.base) {
-        LOGI("libminecraftpe.so not found in dl_iterate_phdr");
-        return false;
-    }
+    if (!range.base) return false;
     mBase      = range.base;
     mTextStart = range.textStart;
     mTextEnd   = range.textEnd;
-    LOGI("Resolved libminecraftpe.so base=0x%lx text=[0x%lx, 0x%lx)",
-         (unsigned long)mBase, (unsigned long)mTextStart, (unsigned long)mTextEnd);
 
-    // Target RTTI names verified against MCPE 1.26.66.1 & cross-version compatible
     static constexpr const char* kClasses[] = {
         "25StartMenuScreenController", "24MainMenuScreenController",
         "21PauseScreenController", "19HudScreenController",
@@ -71,36 +62,35 @@ bool RuntimeRttiResolver::initialize() {
         "7Weather", "15TheEndDimension", "17LevelSoundManager"
     };
 
-    if (range.roStart && range.dataRelStart) {
-        const char* ro = reinterpret_cast<const char*>(range.roStart);
-        size_t roLen   = range.roEnd - range.roStart;
-
-        std::unordered_map<uintptr_t, std::string> nameAddrToClass;
+    std::unordered_map<uintptr_t, std::string> nameAddrToClass;
+    for (auto const& seg : range.dataSegments) {
+        if (seg.start >= mTextStart && seg.end <= mTextEnd) continue;
+        const char* p = reinterpret_cast<const char*>(seg.start);
+        size_t lenSeg = seg.end - seg.start;
         for (const char* cls : kClasses) {
             size_t len = std::strlen(cls);
-            for (size_t i = 1; i + len + 1 < roLen; ++i) {
-                if (ro[i - 1] == '\0' && ro[i + len] == '\0' && std::memcmp(ro + i, cls, len) == 0) {
-                    nameAddrToClass[range.roStart + i] = cls;
+            for (size_t i = 1; i + len + 1 < lenSeg; ++i) {
+                if (p[i - 1] == '\0' && p[i + len] == '\0' && std::memcmp(p + i, cls, len) == 0) {
+                    nameAddrToClass[seg.start + i] = cls;
                     break;
                 }
             }
         }
+    }
 
-        // Scan relocated memory for typeinfo -> name pointer (at +8), then vtable -> typeinfo (at -8)
-        std::unordered_map<uintptr_t, std::string> tiToClass;
-        auto scanPtrs = [&](uintptr_t start, uintptr_t end) {
-            for (uintptr_t p = start; p + 16 <= end; p += sizeof(uintptr_t)) {
-                uintptr_t val = *reinterpret_cast<uintptr_t*>(p);
-                auto it = nameAddrToClass.find(val);
-                if (it != nameAddrToClass.end()) {
-                    tiToClass[p - sizeof(uintptr_t)] = it->second;
-                }
-            }
-        };
-        scanPtrs(range.roStart, range.roEnd);
-        scanPtrs(range.dataRelStart, range.dataRelEnd);
+    std::unordered_map<uintptr_t, std::string> tiToClass;
+    for (auto const& seg : range.dataSegments) {
+        if (seg.start >= mTextStart && seg.end <= mTextEnd) continue;
+        for (uintptr_t p = seg.start; p + 16 <= seg.end; p += sizeof(uintptr_t)) {
+            uintptr_t val = *reinterpret_cast<uintptr_t*>(p);
+            auto it = nameAddrToClass.find(val);
+            if (it != nameAddrToClass.end()) tiToClass[p - sizeof(uintptr_t)] = it->second;
+        }
+    }
 
-        for (uintptr_t p = range.dataRelStart; p + 16 <= range.dataRelEnd; p += sizeof(uintptr_t)) {
+    for (auto const& seg : range.dataSegments) {
+        if (seg.start >= mTextStart && seg.end <= mTextEnd) continue;
+        for (uintptr_t p = seg.start; p + 16 <= seg.end; p += sizeof(uintptr_t)) {
             uintptr_t val = *reinterpret_cast<uintptr_t*>(p);
             auto it = tiToClass.find(val);
             if (it == tiToClass.end()) continue;
@@ -113,12 +103,12 @@ bool RuntimeRttiResolver::initialize() {
             }
             if (!vt.slots.empty() && mVTables.find(it->second) == mVTables.end()) {
                 mVTables[it->second] = std::move(vt);
-                LOGI("RTTI VTable [%s] -> 0x%lx (%zu slots)",
+                LOGI("RTTI VTable [%s] -> +0x%lx (%zu slots)",
                      it->second.c_str(), (unsigned long)(vt.vtableAddr - mBase), mVTables[it->second].slots.size());
             }
         }
     }
-    return true;
+    return !mVTables.empty();
 }
 
 VTableInfo RuntimeRttiResolver::findVTable(std::string const& mangledRttiName) const {
@@ -126,8 +116,6 @@ VTableInfo RuntimeRttiResolver::findVTable(std::string const& mangledRttiName) c
     return it != mVTables.end() ? it->second : VTableInfo{};
 }
 
-uintptr_t RuntimeRttiResolver::findStringXrefFunction(std::string const&) const {
-    return 0; // Optional AOB / ADRP+ADD runtime fallback
-}
+uintptr_t RuntimeRttiResolver::findStringXrefFunction(std::string const&) const { return 0; }
 
 } // namespace playback::android

@@ -100,7 +100,8 @@ add_custom_target(levi_package ALL
     COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}/levipack/lib/arm64-v8a
     COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:levireplay> ${CMAKE_CURRENT_BINARY_DIR}/levipack/lib/arm64-v8a/
     COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_BINARY_DIR}/manifest.json ${CMAKE_CURRENT_BINARY_DIR}/levipack/
-    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/resources ${CMAKE_CURRENT_BINARY_DIR}/levipack/resources
+    COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}/levipack/resources/minecraft_resource_packs
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/resources ${CMAKE_CURRENT_BINARY_DIR}/levipack/resources/minecraft_resource_packs/LeviReplayUI
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/assets ${CMAKE_CURRENT_BINARY_DIR}/levipack/assets
     COMMAND ${CMAKE_COMMAND} -E tar "cf" ${CMAKE_CURRENT_BINARY_DIR}/LeviReplayMod.levipack --format=zip .
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/levipack
