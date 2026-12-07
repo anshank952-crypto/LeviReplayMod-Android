@@ -52,7 +52,6 @@ void hookedHudTick(void* self) {
         eng.startRecording();
         eng.setAutoRecordOnJoin(false);
     }
-    auto& eng = ReplayAndroidEngine::instance();
     if (eng.isRecording() && !eng.isRecordingPaused()) {
         const uint8_t tickMarker[4] = {0x54, 0x4B, 0x00, 0x01};
         eng.recordPacket(0xFFFF0001, tickMarker, sizeof(tickMarker));
