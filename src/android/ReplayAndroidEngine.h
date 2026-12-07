@@ -86,6 +86,8 @@ public:
     // Recording lifecycle (controlled by /start recording, /pause recording, /resume recording, /stop recording)
     bool isRecording() const { return mRecording; }
     bool isRecordingPaused() const { return mRecordingPaused; }
+    void setAutoRecordOnJoin(bool v) { mAutoRecordOnJoin = v; }
+    bool autoRecordOnJoin() const { return mAutoRecordOnJoin; }
     void startRecording(std::string const& customName = "");
     void pauseRecording();
     void resumeRecording();
@@ -110,6 +112,7 @@ private:
 
     std::mutex                      mRecMutex;
     bool                            mRecording = false;
+    bool                            mAutoRecordOnJoin = false;
     bool                            mRecordingPaused = false;
     std::string                     mCurrentRecPath;
     std::ofstream                   mRecStream;
