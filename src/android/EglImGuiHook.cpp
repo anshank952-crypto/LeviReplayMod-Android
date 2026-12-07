@@ -153,6 +153,13 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
         ImGui::End();
     }
 
+    if (showRecBadge) {
+        ImGui::SetNextWindowPos(ImVec2(20.0f, 20.0f), ImGuiCond_Always);
+        ImGui::Begin("##RecBadge", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoInputs);
+        ImGui::TextColored(engine.isRecordingPaused() ? ImVec4(1, 0.8f, 0, 1) : ImVec4(1, 0.2f, 0.2f, 1),
+                           engine.isRecordingPaused() ? "PAUSED" : "● REC");
+        ImGui::End();
+    }
     if (showPauseBar) {
         ImGui::SetNextWindowPos(ImVec2(fbWidth * 0.5f, 20.0f), ImGuiCond_Always, ImVec2(0.5f, 0.0f));
         ImGui::Begin("##PauseRecBar", nullptr,
@@ -185,6 +192,9 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
         if (ImGui::Begin("Saved Replays - LeviReplay", &mBrowserVisible)) {
             static int selectedIdx = -1;
             static char renameBuf[128] = {};
+            bool autoRec = engine.autoRecordOnJoin();
+            if (ImGui::Checkbox("Auto-Record Next World", &autoRec)) engine.setAutoRecordOnJoin(autoRec);
+            ImGui::SameLine();
             bool autoRec = engine.autoRecordOnJoin();
             if (ImGui::Checkbox("Auto-Record Next World", &autoRec)) engine.setAutoRecordOnJoin(autoRec);
             ImGui::SameLine();
