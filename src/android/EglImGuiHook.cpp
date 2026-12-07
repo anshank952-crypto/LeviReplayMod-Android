@@ -8,6 +8,7 @@
 #include <android/input.h>
 #include <android/log.h>
 #include <atomic>
+#include <cstdio>
 #include <dlfcn.h>
 #include <imgui.h>
 #include <imgui_impl_opengl3.h>
@@ -28,8 +29,9 @@ static AInputQueueGetEventFn gOrigGetEvent = nullptr;
 
 static std::atomic<int> gFbWidth{1280};
 static std::atomic<int> gFbHeight{720};
-static ImVec2 gPauseBarMin{0, 0};
-static ImVec2 gPauseBarMax{0, 0};
+static ImVec2 gRecBarMin{0, 0};
+static ImVec2 gRecBarMax{0, 0};
+static bool   gRecBarActive = false;
 
 static bool processTouch(int act, float x, float y) {
     auto& ui = EglImGuiHook::instance();
@@ -50,8 +52,8 @@ static bool processTouch(int act, float x, float y) {
         }
     }
 
-    if (McpeHooks::isOnPauseMenu()) {
-        if (x >= gPauseBarMin.x && x <= gPauseBarMax.x && y >= gPauseBarMin.y && y <= gPauseBarMax.y) {
+    if (gRecBarActive) {
+        if (x >= gRecBarMin.x && x <= gRecBarMax.x && y >= gRecBarMin.y && y <= gRecBarMax.y) {
             ui.handleTouch(act, x, y);
             return true;
         }
@@ -123,9 +125,17 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
         mExportTap.onFrameCaptured(rgba.data(), static_cast<uint32_t>(fbWidth), static_cast<uint32_t>(fbHeight));
     }
 
-    bool showPauseBar = !mBrowserVisible && !mEditorVisible && McpeHooks::isOnPauseMenu();
-    bool showRecBadge = !mBrowserVisible && !mEditorVisible && !showPauseBar && engine.isRecording();
-    if (!mBrowserVisible && !mEditorVisible && !showPauseBar && !showRecBadge) return;
+    // Show REC / Pause / Resume / STOP bar whenever inside a world (i.e. NOT on Main Menu)
+    bool showInWorldRecBar = !mBrowserVisible && !mEditorVisible && !McpeHooks::isOnMainMenu();
+    gRecBarActive = showInWorldRecBar;
+
+    // Auto-record frame tick while recording
+    if (engine.isRecording() && !engine.isRecordingPaused()) {
+        const uint8_t frameMarker[4] = {0x46, 0x52, 0x00, 0x01};
+        engine.recordPacket(0xFFFF0002, frameMarker, sizeof(frameMarker));
+    }
+
+    if (!mBrowserVisible && !mEditorVisible && !showInWorldRecBar) return;
 
     if (!mInitialized) {
         IMGUI_CHECKVERSION();
@@ -145,44 +155,34 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
     ImGui_ImplOpenGL3_NewFrame();
     ImGui::NewFrame();
 
-    if (showRecBadge) {
-        ImGui::SetNextWindowPos(ImVec2(20.0f, 20.0f), ImGuiCond_Always);
-        ImGui::Begin("##RecBadge", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoInputs);
-        ImGui::TextColored(engine.isRecordingPaused() ? ImVec4(1, 0.8f, 0, 1) : ImVec4(1, 0.2f, 0.2f, 1),
-                           engine.isRecordingPaused() ? "PAUSED" : "REC");
-        ImGui::End();
-    }
-
-    if (showRecBadge) {
-        ImGui::SetNextWindowPos(ImVec2(20.0f, 20.0f), ImGuiCond_Always);
-        ImGui::Begin("##RecBadge", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoInputs);
-        ImGui::TextColored(engine.isRecordingPaused() ? ImVec4(1, 0.8f, 0, 1) : ImVec4(1, 0.2f, 0.2f, 1),
-                           engine.isRecordingPaused() ? "PAUSED" : "● REC");
-        ImGui::End();
-    }
-    if (showPauseBar) {
-        ImGui::SetNextWindowPos(ImVec2(fbWidth * 0.5f, 20.0f), ImGuiCond_Always, ImVec2(0.5f, 0.0f));
-        ImGui::Begin("##PauseRecBar", nullptr,
+    if (showInWorldRecBar) {
+        ImGui::SetNextWindowPos(ImVec2(fbWidth * 0.5f, 12.0f), ImGuiCond_Always, ImVec2(0.5f, 0.0f));
+        ImGui::Begin("##InWorldRecBar", nullptr,
                      ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings);
         if (!engine.isRecording()) {
-            if (ImGui::Button(" Start Recording ", ImVec2(0, 64))) engine.startRecording();
+            ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.75f, 0.15f, 0.15f, 0.90f));
+            if (ImGui::Button("  REC  ", ImVec2(0, 56))) engine.startRecording();
+            ImGui::PopStyleColor();
         } else {
+            int sec = static_cast<int>(engine.currentRecordingSec());
+            char tbuf[32];
+            std::snprintf(tbuf, sizeof(tbuf), "%s %02d:%02d",
+                          engine.isRecordingPaused() ? "PAUSED" : "REC", sec / 60, sec % 60);
+            ImGui::TextColored(engine.isRecordingPaused() ? ImVec4(1, 0.8f, 0, 1) : ImVec4(1, 0.25f, 0.25f, 1), "%s", tbuf);
+            ImGui::SameLine();
             if (!engine.isRecordingPaused()) {
-                if (ImGui::Button(" Pause Recording ", ImVec2(0, 64))) engine.pauseRecording();
+                if (ImGui::Button(" Pause ", ImVec2(0, 56))) engine.pauseRecording();
             } else {
-                if (ImGui::Button(" Resume Recording ", ImVec2(0, 64))) engine.resumeRecording();
+                if (ImGui::Button(" Resume ", ImVec2(0, 56))) engine.resumeRecording();
             }
             ImGui::SameLine();
-            if (ImGui::Button(" Stop Recording ", ImVec2(0, 64))) engine.stopRecording();
+            ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.2f, 0.45f, 0.85f, 0.95f));
+            if (ImGui::Button(" STOP ", ImVec2(0, 56))) engine.stopRecording();
+            ImGui::PopStyleColor();
         }
-        ImGui::SameLine();
-        if (ImGui::Button(" Replays ", ImVec2(0, 64))) {
-            engine.refreshReplays();
-            mBrowserVisible = true;
-        }
-        gPauseBarMin = ImGui::GetWindowPos();
+        gRecBarMin = ImGui::GetWindowPos();
         ImVec2 sz = ImGui::GetWindowSize();
-        gPauseBarMax = ImVec2(gPauseBarMin.x + sz.x, gPauseBarMin.y + sz.y);
+        gRecBarMax = ImVec2(gRecBarMin.x + sz.x, gRecBarMin.y + sz.y);
         ImGui::End();
     }
 
@@ -192,17 +192,18 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
         if (ImGui::Begin("Saved Replays - LeviReplay", &mBrowserVisible)) {
             static int selectedIdx = -1;
             static char renameBuf[128] = {};
-            bool autoRec = engine.autoRecordOnJoin();
-            if (ImGui::Checkbox("Auto-Record Next World", &autoRec)) engine.setAutoRecordOnJoin(autoRec);
-            ImGui::SameLine();
             if (ImGui::Button("Refresh")) engine.refreshReplays();
             ImGui::SameLine();
             if (ImGui::Button("Close")) mBrowserVisible = false;
+            if (!engine.lastStatusMessage().empty()) {
+                ImGui::SameLine();
+                ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.5f, 1.0f), "%s", engine.lastStatusMessage().c_str());
+            }
             ImGui::Separator();
 
             auto const& list = engine.replays();
             if (list.empty()) {
-                ImGui::TextWrapped("No recordings yet! Enable Auto-Record above or pause in-world and tap Start Recording.");
+                ImGui::TextWrapped("No recordings yet! Join a world and tap REC at the top, then STOP to save.");
             }
             ImGui::BeginChild("ReplayList", ImVec2(0, fbHeight * 0.45f), true);
             for (int i = 0; i < static_cast<int>(list.size()); ++i) {
@@ -253,6 +254,12 @@ void EglImGuiHook::renderOverlayUI(int fbWidth, int fbHeight) {
             if (ImGui::Button("Undo") && engine.canUndo()) engine.undo();
             ImGui::SameLine();
             if (ImGui::Button("Redo") && engine.canRedo()) engine.redo();
+            ImGui::SameLine();
+            if (ImGui::Button("Back to Replays")) {
+                mEditorVisible = false;
+                engine.refreshReplays();
+                mBrowserVisible = true;
+            }
 
             ImGui::SliderFloat("Timeline (s)", &st.playheadSec, 0.0f, st.durationSec);
             ImGui::SliderFloat("Speed", &st.speed, 0.1f, 8.0f);

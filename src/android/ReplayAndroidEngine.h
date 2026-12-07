@@ -61,6 +61,7 @@ class ReplayAndroidEngine {
 public:
     static ReplayAndroidEngine& instance();
 
+    std::string const& replayDirectory();
     void refreshReplays();
     std::vector<ReplayEntry> const& replays() const { return mReplays; }
 
@@ -83,12 +84,16 @@ public:
     ReplayProjectState& state() { return mState; }
     ReplayProjectState const& state() const { return mState; }
 
-    // Recording lifecycle (controlled by /start recording, /pause recording, /resume recording, /stop recording)
+    // Recording lifecycle
     bool isRecording() const { return mRecording; }
     bool isRecordingPaused() const { return mRecordingPaused; }
     void setAutoRecordOnJoin(bool v) { mAutoRecordOnJoin = v; }
     bool autoRecordOnJoin() const { return mAutoRecordOnJoin; }
-    void startRecording(std::string const& customName = "");
+    float currentRecordingSec() const;
+    uint64_t currentPacketCount() const { return mRecPacketCount; }
+    std::string const& lastStatusMessage() const { return mLastStatus; }
+
+    bool startRecording(std::string const& customName = "");
     void pauseRecording();
     void resumeRecording();
     void stopRecording();
@@ -105,6 +110,8 @@ public:
 private:
     void pushUndo();
 
+    std::string                     mReplayDir;
+    std::string                     mLastStatus;
     std::vector<ReplayEntry>        mReplays;
     ReplayProjectState              mState;
     std::vector<ReplayProjectState> mUndoStack;
@@ -112,8 +119,8 @@ private:
 
     std::mutex                      mRecMutex;
     bool                            mRecording = false;
-    bool                            mAutoRecordOnJoin = false;
     bool                            mRecordingPaused = false;
+    bool                            mAutoRecordOnJoin = false;
     std::string                     mCurrentRecPath;
     std::ofstream                   mRecStream;
     uint64_t                        mRecStartMs = 0;
