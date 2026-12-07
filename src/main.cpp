@@ -12,13 +12,15 @@
 namespace {
 
 void initReplayModThread() {
-    LOGI("LeviReplayMod initializing on Android...");
+    LOGI("LeviReplayMod initializing...");
+    // Hook EGL + Touch IMMEDIATELY (0ms) so UI always renders
+    playback::android::EglImGuiHook::instance().install();
+
     auto& rtti = playback::android::RuntimeRttiResolver::instance();
     for (int i = 0; i < 40; ++i) {
         if (rtti.initialize()) break;
         std::this_thread::sleep_for(std::chrono::milliseconds(250));
     }
-    playback::android::EglImGuiHook::instance().install();
     playback::android::FmodAndroidAudio::install();
     playback::android::McpeHooks::installAll();
     LOGI("LeviReplayMod hooks installed!");

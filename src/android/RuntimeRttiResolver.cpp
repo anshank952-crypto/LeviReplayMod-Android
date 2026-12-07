@@ -69,7 +69,7 @@ bool RuntimeRttiResolver::initialize() {
         size_t lenSeg = seg.end - seg.start;
         for (const char* cls : kClasses) {
             size_t len = std::strlen(cls);
-            for (size_t i = 1; i + len + 1 < lenSeg; ++i) {
+            const char* cur = p + 1; while (cur < p + lenSeg - len - 1) { const char* hit = static_cast<const char*>(memmem(cur, (p + lenSeg - len - 1) - cur, cls, len)); if (!hit) break; size_t i = static_cast<size_t>(hit - p); if (p[i - 1] == 0 && p[i + len] == 0) { nameAddrToClass[seg.start + i] = cls; break; } cur = hit + 1; } if (false) {
                 if (p[i - 1] == '\0' && p[i + len] == '\0' && std::memcmp(p + i, cls, len) == 0) {
                     nameAddrToClass[seg.start + i] = cls;
                     break;
